@@ -1596,6 +1596,12 @@ public enum Strings {
             .init("button_explain_with_ai", bundle: .atURL(Bundle.module.bundleURL))
         }
 
+        /// "Learn more" — the Insights capsule and its navigation bar
+        /// button on the service and library detail screens.
+        public static var learnMore: LocalizedStringResource {
+            .init("button_learn_more", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
         /// "Explain with GPT-4o" — Insights context-menu label
         /// shown when the user has the GitHub backend selected.
         /// "Sign in to Claude" — Insights context-menu CTA when
@@ -1625,10 +1631,6 @@ public enum Strings {
         /// configured.
         public static var enableAppleIntelligence: LocalizedStringResource {
             .init("button_enable_apple_intelligence", bundle: .atURL(Bundle.module.bundleURL))
-        }
-
-        public static var insightsTitle: LocalizedStringResource {
-            .init("nav_ai_insights", bundle: .atURL(Bundle.module.bundleURL))
         }
 
         public static var generating: LocalizedStringResource {

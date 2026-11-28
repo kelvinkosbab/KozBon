@@ -35,6 +35,10 @@ public struct SupportedServiceDetailView: View {
     @State private var showEditConfirmation = false
     @State private var isNavigationHeaderShown = false
     @State private var isNavigationInsightsShown = false
+
+    /// Starts at `.iconOnly` so the Insights capsule plays its reveal
+    /// the first time it appears on this screen.
+    @State private var insightsRevealPhase: InsightsLink.RevealPhase = .iconOnly
     @State private var isAIExplanationPresented = false
 
     public var body: some View {
@@ -56,7 +60,7 @@ public struct SupportedServiceDetailView: View {
                     }
                 }
 
-                InsightsLink(action: { isAIExplanationPresented = true })
+                InsightsLink(revealPhase: $insightsRevealPhase, action: { isAIExplanationPresented = true })
                     .onAppear {
                         withAnimation(reduceMotion ? nil : .default) {
                             isNavigationInsightsShown = false

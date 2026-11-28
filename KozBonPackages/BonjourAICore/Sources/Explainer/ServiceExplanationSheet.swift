@@ -78,6 +78,8 @@ public struct ServiceExplanationSheet: View {
     @Environment(\.serviceExplainer) private var injectedExplainer
     @Environment(\.preferencesStore) private var preferencesStore
     @Environment(\.internetConnectivity) private var internetConnectivity
+    @Environment(\.explanationSheetStyle) private var sheetStyle
+    @Environment(\.colorSchemeContrast) private var colorSchemeContrast
 
     private let subject: Subject
     // Fallback when `@Environment(\.serviceExplainer)` is not
@@ -135,7 +137,7 @@ public struct ServiceExplanationSheet: View {
                     HStack(spacing: 10) {
                         Image(systemName: subject.iconSystemName)
                             .font(.title2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(subjectIconStyle)
                         VStack(alignment: .leading) {
                             Text(verbatim: subject.displayName)
                                 .font(.headline)
@@ -213,7 +215,9 @@ public struct ServiceExplanationSheet: View {
             .onChange(of: explainer.isGenerating) { _, _ in
                 forwardStreamingStateToHapticTracker()
             }
-            .navigationTitle(String(localized: Strings.Insights.insightsTitle))
+            // Kept for the window title and as the fallback when no
+            // sheet style is injected; the principal item covers it.
+            .navigationTitle(String(localized: Strings.Insights.learnMore))
             .accessibilityIdentifier("ai_explanation_sheet")
             #if !os(macOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -225,6 +229,20 @@ public struct ServiceExplanationSheet: View {
                     } label: {
                         Label(Strings.Buttons.done, systemImage: Iconography.confirm)
                     }
+                }
+
+                if let sheetStyle {
+                    #if os(visionOS)
+                    ToolbarItem(placement: .principal) {
+                        styledTitle(sheetStyle)
+                    }
+                    #else
+                    // A title, not a control: no glass capsule behind it.
+                    ToolbarItem(placement: .principal) {
+                        styledTitle(sheetStyle)
+                    }
+                    .sharedBackgroundVisibility(.hidden)
+                    #endif
                 }
 
             }
@@ -249,6 +267,41 @@ public struct ServiceExplanationSheet: View {
                 didFinishExplaining = true
             }
         }
+    }
+
+    // MARK: - Title
+
+    /// "Learn more" with the assistant's icon, in its gradient, or
+    /// its solid accent under Increase Contrast. Static: the detail
+    /// screen's capsule already played the reveal.
+    private func styledTitle(_ style: ExplanationSheetStyle) -> some View {
+        HStack(spacing: 6) {
+            style.titleIcon
+            Text(Strings.Insights.learnMore)
+                .lineLimit(1)
+        }
+        .font(.headline)
+        .foregroundStyle(titleShapeStyle(style))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(Strings.Insights.learnMore))
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    /// KozBon blue when the app injects its style, secondary otherwise.
+    private var subjectIconStyle: AnyShapeStyle {
+        if let sheetStyle {
+            return AnyShapeStyle(sheetStyle.subjectIconColor)
+        }
+        return AnyShapeStyle(.secondary)
+    }
+
+    private func titleShapeStyle(_ style: ExplanationSheetStyle) -> AnyShapeStyle {
+        if colorSchemeContrast == .increased {
+            return AnyShapeStyle(style.titleContrastColor)
+        }
+        return AnyShapeStyle(
+            LinearGradient(colors: style.titleColors, startPoint: .leading, endPoint: .trailing)
+        )
     }
 
     // MARK: - Offline

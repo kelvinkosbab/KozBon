@@ -159,6 +159,10 @@ public struct AppCoreScene: Scene {
             .tint(Color.kozBonBlue)
             .environment(\.dependencies, viewModel.dependencies)
             .environment(\.serviceExplainer, viewModel.explainer)
+            .environment(
+                \.explanationSheetStyle,
+                ExplanationSheetStyle(backend: viewModel.preferencesStore.aiBackend)
+            )
             .environment(\.chatSession, viewModel.chatSession)
             .environment(\.preferencesStore, viewModel.preferencesStore)
             .environment(\.aiBackendAvailability, viewModel.aiBackendAvailability)
