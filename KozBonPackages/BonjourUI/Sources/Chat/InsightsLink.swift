@@ -50,13 +50,30 @@ struct InsightsLink: View {
         case toolbar
     }
 
+    /// The steps of the capsule's first-appearance reveal.
+    enum RevealPhase: Equatable {
+        /// Only the icon.
+        case iconOnly
+        /// The title is in; the colours haven't swept yet.
+        case expanded
+        /// The colour sweep has played. The resting state.
+        case settled
+    }
+
     @Environment(\.preferencesStore) private var preferencesStore
     @Environment(\.aiCloudCredentialsStore) private var credentialsStore
     @Environment(\.openURL) private var openURL
     @Environment(\.colorSchemeContrast) private var colorSchemeContrast
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let style: Style
     private let action: () -> Void
+
+    /// How far the capsule's reveal has got. Owned by the detail
+    /// screen so the reveal plays only the first time the capsule
+    /// appears there, even if the list row is recreated after
+    /// scrolling.
+    @Binding private var revealPhase: RevealPhase
 
     /// Bumped when Insights opens; drives a `.medium` impact.
     @State private var explainTapCount = 0
@@ -70,10 +87,18 @@ struct InsightsLink: View {
     ///
     /// - Parameters:
     ///   - style: The capsule list row, or the navigation bar button.
+    ///   - revealPhase: The capsule's reveal progress. Pass
+    ///     `.iconOnly` on first show to play the reveal; the link
+    ///     advances it to `.settled`. Ignored by the toolbar style.
     ///   - action: Presents the Insights sheet. The link plays its
     ///     own `.medium` impact, so callers add no haptic.
-    init(style: Style = .capsule, action: @escaping () -> Void) {
+    init(
+        style: Style = .capsule,
+        revealPhase: Binding<RevealPhase> = .constant(.settled),
+        action: @escaping () -> Void
+    ) {
         self.style = style
+        self._revealPhase = revealPhase
         self.action = action
     }
 
@@ -90,7 +115,7 @@ struct InsightsLink: View {
     private var content: some View {
         switch state {
         case .explain(let backend):
-            control(title: Strings.Insights.explainWithAI, backend: backend) {
+            control(title: Strings.Insights.learnMore, backend: backend) {
                 explainTapCount += 1
                 action()
             }
@@ -157,22 +182,71 @@ struct InsightsLink: View {
         perform: @escaping () -> Void
     ) -> some View {
         Button(action: perform) {
-            Label {
-                Text(title)
-            } icon: {
+            HStack(spacing: 6) {
                 backend.icon
+                if revealPhase != .iconOnly {
+                    Text(title)
+                        .lineLimit(1)
+                        .transition(
+                            .asymmetric(
+                                insertion: .opacity.combined(with: .offset(x: -8)),
+                                removal: .opacity
+                            )
+                        )
+                }
             }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(labelStyle(for: backend))
-            .padding(.horizontal, 14)
+            .modifier(
+                SweepingLabelStyle(
+                    accents: AmbientMeshPalette.chatAccents(for: backend),
+                    solid: colorSchemeContrast == .increased ? backend.accentColor : nil,
+                    // One full colour period, leading to trailing, once
+                    // the expand settles. It starts and ends on the
+                    // resting gradient, so there's no jump either side.
+                    progress: revealPhase == .settled ? 1 : 0
+                )
+            )
+            .padding(.horizontal, revealPhase == .iconOnly ? 10 : 14)
             .padding(.vertical, 8)
         }
+        // The title is read even while only the icon shows.
+        .accessibilityLabel(Text(title))
         .buttonStyle(InsightsCapsuleButtonStyle(tint: backend.accentColor))
+        .task { await reveal() }
         .frame(maxWidth: .infinity, minHeight: 44)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)
         .listRowInsets(EdgeInsets(top: 12, leading: 8, bottom: 4, trailing: 8))
+    }
+
+    /// Icon first, then the title slides in, then the colours sweep:
+    /// a short beat so the icon registers, the capsule widens as the
+    /// text fades in, and once that settles the label's gradient
+    /// flows once from leading to trailing. Under Reduce Motion the
+    /// full label shows at once with no sweep. `.task` cancels if the
+    /// row scrolls away during the first beat, so the reveal replays
+    /// on its next appearance instead of finishing off screen.
+    private func reveal() async {
+        guard revealPhase != .settled else { return }
+        guard !reduceMotion else {
+            revealPhase = .settled
+            return
+        }
+        if revealPhase == .iconOnly {
+            do {
+                try await Task.sleep(for: .milliseconds(450))
+            } catch {
+                return
+            }
+        }
+        withAnimation(.smooth(duration: 0.6)) {
+            revealPhase = .expanded
+        } completion: {
+            withAnimation(.easeInOut(duration: 1.2)) {
+                revealPhase = .settled
+            }
+        }
     }
 
     /// The chat wash's colours as a gradient, or the backend's solid
@@ -266,6 +340,52 @@ private struct InsightsCapsuleButtonStyle: ButtonStyle {
         #else
         capsule
         #endif
+    }
+}
+
+// MARK: - SweepingLabelStyle
+
+/// Fills the capsule label with the assistant's gradient and, as
+/// `progress` animates from 0 to 1, slides the colours one full
+/// period from leading to trailing.
+///
+/// The gradient is the accents mirrored and repeated (a→c→a→c) over
+/// three label widths, so the visible slice is the resting a→c at
+/// both ends of the sweep. `Animatable` makes SwiftUI rebuild the
+/// gradient each frame; a `LinearGradient` in a shape style won't
+/// interpolate its end points on its own.
+private struct SweepingLabelStyle: ViewModifier, Animatable {
+
+    let accents: [Color]
+    /// Increase Contrast's solid accent, which replaces the gradient
+    /// and the sweep.
+    let solid: Color?
+    // `nonisolated` so the `Animatable` witness below can reach it;
+    // the modifier is otherwise main-actor isolated through
+    // `ViewModifier`.
+    nonisolated var progress: Double
+
+    nonisolated var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        if let solid {
+            content.foregroundStyle(solid)
+        } else {
+            content.foregroundStyle(gradient)
+        }
+    }
+
+    private var gradient: LinearGradient {
+        let colors = accents + accents.reversed().dropFirst() + accents.dropFirst()
+        let shift = 2 * progress
+        return LinearGradient(
+            colors: colors,
+            startPoint: UnitPoint(x: -2 + shift, y: 0.5),
+            endPoint: UnitPoint(x: 1 + shift, y: 0.5)
+        )
     }
 }
 

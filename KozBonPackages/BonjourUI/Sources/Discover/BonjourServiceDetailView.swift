@@ -25,6 +25,10 @@ public struct BonjourServiceDetailView: View {
     @Environment(\.preferencesStore) private var preferencesStore
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    /// Starts at `.iconOnly` so the Insights capsule plays its reveal
+    /// the first time it appears on this screen.
+    @State private var insightsRevealPhase: InsightsLink.RevealPhase = .iconOnly
+
     @State private var viewModel: BonjourServiceDetailViewModel
 
     /// Creates a detail view for the given Bonjour service.
@@ -59,7 +63,7 @@ public struct BonjourServiceDetailView: View {
                     }
                 }
 
-                InsightsLink(action: { viewModel.isAIExplanationPresented = true })
+                InsightsLink(revealPhase: $insightsRevealPhase, action: { viewModel.isAIExplanationPresented = true })
                     .onAppear {
                         withAnimation(reduceMotion ? nil : .default) {
                             viewModel.isNavigationInsightsShown = false
