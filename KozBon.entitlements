@@ -4,6 +4,8 @@
 <dict>
 	<key>com.apple.security.hardened-process</key>
 	<true/>
+	<key>com.apple.security.hardened-process.checked-allocations</key>
+	<true/>
 	<key>com.apple.security.hardened-process.enhanced-security-version-string</key>
 	<string>2</string>
 </dict>
