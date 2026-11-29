@@ -241,7 +241,7 @@ struct BroadcastBonjourServiceView: View {
             .keyboardType(.numberPad)
             #endif
             // macOS hover tooltip; other platforms ignore `.help`.
-            .help(Text(Strings.Guidance.servicePortHint))
+            .help(Strings.Guidance.servicePortHint.plainText)
             .onSubmit {
                 commit()
             }
@@ -278,7 +278,7 @@ struct BroadcastBonjourServiceView: View {
                 .accessibilityLabel(Strings.Accessibility.serviceDomain)
                 .accessibilityHint(Strings.Accessibility.serviceDomainHint)
                 // macOS hover tooltip; other platforms ignore `.help`.
-                .help(Text(Strings.Guidance.serviceDomainHint))
+                .help(Strings.Guidance.serviceDomainHint.plainText)
                 .onSubmit {
                     commit()
                 }
