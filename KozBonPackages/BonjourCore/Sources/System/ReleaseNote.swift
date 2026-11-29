@@ -102,7 +102,6 @@ public enum ReleaseNotes {
                 "The Insights button on service and library pages is now Learn more. The first time a page appears, the title slides open and a gradient sweeps across it; with Reduce Motion it shows the full label without animation. The explanation sheet's title matches the button.",
                 // swiftlint:disable:next line_length
                 "Learn more on a nearby service explains the device too: what kind of device it is (its exact model when KozBon can identify one), its name, host name, and addresses, and what each of its TXT records says about it.",
-                // swiftlint:disable:next line_length
                 "Opening Learn more, or the Enable Apple Intelligence and Sign in prompts it can show, plays a haptic.",
                 // swiftlint:disable:next line_length
                 "KozBon turns on Memory Tagging (checked allocations), which stops memory-safety errors at runtime on A19, M5, and later chips."
