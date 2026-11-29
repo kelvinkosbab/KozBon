@@ -241,7 +241,7 @@ struct BroadcastBonjourServiceView: View {
             .keyboardType(.numberPad)
             #endif
             // macOS hover tooltip; other platforms ignore `.help`.
-            .help(Self.tooltip(Strings.Guidance.servicePortHint))
+            .help(Strings.Guidance.servicePortHint.plainText)
             .onSubmit {
                 commit()
             }
@@ -278,7 +278,7 @@ struct BroadcastBonjourServiceView: View {
                 .accessibilityLabel(Strings.Accessibility.serviceDomain)
                 .accessibilityHint(Strings.Accessibility.serviceDomainHint)
                 // macOS hover tooltip; other platforms ignore `.help`.
-                .help(Self.tooltip(Strings.Guidance.serviceDomainHint))
+                .help(Strings.Guidance.serviceDomainHint.plainText)
                 .onSubmit {
                     commit()
                 }
@@ -300,20 +300,6 @@ struct BroadcastBonjourServiceView: View {
         .onChange(of: [viewModel.domain]) {
             viewModel.clearDomainErrorIfResolved(reduceMotion: reduceMotion)
         }
-    }
-
-    // MARK: - Tooltip Text
-
-    /// Plain-text form of a localized hint for `.help(_:)`.
-    ///
-    /// `.help` accepts only unstyled text, but `Text` parses Markdown in
-    /// localized strings, so a hint containing `` `local.` `` becomes styled
-    /// (inline code) and trips SwiftUI's "Only unstyled text can be used with
-    /// help(_:)" assertion. Parsing the Markdown into an `AttributedString`
-    /// and keeping only its characters drops the styling and the markup, so
-    /// the tooltip reads the same as the footer without the backticks.
-    private static func tooltip(_ resource: LocalizedStringResource) -> String {
-        String(AttributedString(localized: resource).characters)
     }
 
     // MARK: - Error Focus
