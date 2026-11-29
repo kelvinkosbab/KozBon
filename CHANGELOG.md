@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.12.0] - 2026-11-28
+
+### Changed
+
+- The Insights button on service and library pages is now Learn more, with a one-time reveal animation and a matching explanation sheet title (#111).
+- Learn more on a nearby service also explains the device (its kind, name, host name, and addresses) and what its TXT records say, and its haptics use SwiftUI sensory feedback (#108).
+
+### Security
+
+- Memory Tagging (checked allocations) is turned on, and the privacy manifest declares the system boot time API (#109).
+
 ## [4.11.0] - 2026-11-06
 
 ### Added

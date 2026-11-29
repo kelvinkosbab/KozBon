@@ -366,20 +366,20 @@ KozBon מאתר ומסביר את השירותים שמכשירים מפרסמי
 • תמיכה ב-VoiceOver, בגופן דינמי ובהפחתת תנועה
 • זמין בעברית, אנגלית, ספרדית, צרפתית, גרמנית, יפנית, סינית פשוטה וערבית
 
-## What's New in This Version (4.11)
+## What's New in This Version (4.12)
 
 Use the same text on every platform. It recaps all of version 4, so platforms that skipped a release are covered too. Paste each language's block as is; the bullets are plain text.
 
 **English (U.S.):**
 
 ```text
-New in 4.11
-Chat has a Stop button, so you can end a reply while it's still being written. Shortcuts that point at a specific service find it again after KozBon restarts, and stopping a broadcast no longer gets stuck. Links that open outside the app share one arrow, which points the right way in Arabic and Hebrew. KozBon also now runs with Apple's strengthened memory protections.
+New in 4.12
+The Insights button on service and library pages is now called Learn more, and it animates into view the first time you open a page. Its explanation of a nearby service now also covers the device behind it, such as what kind of device it is and its addresses, and what its TXT records say. KozBon also turns on Memory Tagging, which catches memory errors on the newest iPhone, iPad, and Mac models.
 
 Everything new in version 4
 • Chat: ask an AI assistant about the services on your network. It runs a fresh scan when you ask what's out there.
 • Your choice of AI: on-device Apple Intelligence, or a cloud AI provider with your own API key and an up-to-date model picker.
-• Insights: one tap on a service or library page explains what it does.
+• Learn more: one tap on a service or library page explains what it does.
 • A fresh look: an ambient background on every tab, with a switch to turn it off.
 • A Nearby list organized by device or by service type, with filters and animated sorting.
 • Landscape and wide layouts on iPhone, and better layouts on iPad and Mac.
@@ -393,13 +393,13 @@ Everything new in version 4
 **Spanish (Spain):**
 
 ```text
-Novedades de la 4.11
-El Chat tiene un botón Detener para cortar una respuesta mientras aún se está escribiendo. Los atajos que apuntan a un servicio concreto vuelven a encontrarlo después de reiniciar KozBon, y dejar de difundir un servicio ya no se queda bloqueado. Los enlaces que se abren fuera de la app comparten la misma flecha, que apunta en la dirección correcta en árabe y hebreo. Además, KozBon ahora funciona con las protecciones de memoria reforzadas de Apple.
+Novedades de la 4.12
+El botón Información de las páginas de servicios y de la biblioteca ahora se llama Más información y aparece con una animación la primera vez que abres una página. Su explicación de un servicio cercano ahora también describe el dispositivo que lo ofrece, como qué tipo de dispositivo es y sus direcciones, y lo que dicen sus registros TXT. Además, KozBon activa el etiquetado de memoria (Memory Tagging), que detecta errores de memoria en los modelos más recientes de iPhone, iPad y Mac.
 
 Todo lo nuevo de la versión 4
 • Chat: pregunta a un asistente de IA por los servicios de tu red. Hace un escaneo nuevo cuando preguntas qué hay a tu alrededor.
 • Tú eliges la IA: Apple Intelligence en el dispositivo, o un proveedor de IA en la nube con tu propia clave de API y un selector de modelos siempre al día.
-• Información: con un toque en la página de un servicio o de la biblioteca, sabrás para qué sirve.
+• Más información: con un toque en la página de un servicio o de la biblioteca, sabrás para qué sirve.
 • Un aspecto renovado: un fondo ambiental en cada pestaña, con un interruptor para desactivarlo.
 • Una lista Cercanos organizada por dispositivo o por tipo de servicio, con filtros y ordenación animada.
 • Diseños horizontales y amplios en el iPhone, y diseños mejorados en el iPad y el Mac.
@@ -413,13 +413,13 @@ Todo lo nuevo de la versión 4
 **French:**
 
 ```text
-Nouveautés de la 4.11
-Le Chat dispose d'un bouton Arrêter pour interrompre une réponse en cours de rédaction. Les raccourcis qui ciblent un service précis le retrouvent après le redémarrage de KozBon, et l'arrêt d'une diffusion ne reste plus bloqué. Les liens qui s'ouvrent hors de l'app partagent la même flèche, orientée dans le bon sens en arabe et en hébreu. KozBon bénéficie aussi désormais des protections de mémoire renforcées d'Apple.
+Nouveautés de la 4.12
+Le bouton Aperçus des pages de service et de la bibliothèque s'appelle désormais En savoir plus et s'anime la première fois que vous ouvrez une page. Son explication d'un service à proximité décrit aussi l'appareil qui le propose, comme son type et ses adresses, ainsi que ce qu'indiquent ses enregistrements TXT. KozBon active aussi le marquage mémoire (Memory Tagging), qui détecte les erreurs de mémoire sur les modèles d'iPhone, d'iPad et de Mac les plus récents.
 
 Toutes les nouveautés de la version 4
 • Chat : interrogez un assistant IA sur les services de votre réseau. Il lance un nouveau scan quand vous demandez ce qui vous entoure.
 • L'IA de votre choix : Apple Intelligence sur l'appareil, ou un fournisseur d'IA cloud avec votre propre clé API et un sélecteur de modèles toujours à jour.
-• Aperçus : un toucher sur la page d'un service ou de la bibliothèque explique à quoi il sert.
+• En savoir plus : un toucher sur la page d'un service ou de la bibliothèque explique à quoi il sert.
 • Un nouveau look : un arrière-plan d'ambiance sur chaque onglet, avec un interrupteur pour le désactiver.
 • Une liste À proximité organisée par appareil ou par type de service, avec des filtres et un tri animé.
 • Des mises en page paysage et larges sur iPhone, et de meilleures mises en page sur iPad et Mac.
@@ -433,13 +433,13 @@ Toutes les nouveautés de la version 4
 **German:**
 
 ```text
-Neu in 4.11
-Der Chat hat jetzt eine Stopp-Taste, mit der du eine Antwort abbrichst, während sie noch geschrieben wird. Kurzbefehle, die auf einen bestimmten Dienst zeigen, finden ihn nach einem Neustart von KozBon wieder, und das Beenden einer Übertragung bleibt nicht mehr hängen. Links, die außerhalb der App geöffnet werden, haben jetzt alle denselben Pfeil, der auf Arabisch und Hebräisch in die richtige Richtung zeigt. Außerdem läuft KozBon jetzt mit Apples verstärktem Speicherschutz.
+Neu in 4.12
+Die Schaltfläche „Einblicke“ auf Dienst- und Bibliotheksseiten heißt jetzt „Mehr erfahren“ und wird beim ersten Öffnen einer Seite animiert eingeblendet. Ihre Erklärung zu einem Dienst in der Nähe beschreibt jetzt auch das Gerät dahinter, etwa um welche Art von Gerät es sich handelt und welche Adressen es hat, und was seine TXT-Einträge aussagen. Außerdem aktiviert KozBon Memory Tagging, das Speicherfehler auf den neuesten iPhone-, iPad- und Mac-Modellen erkennt.
 
 Alles Neue in Version 4
 • Chat: Frag einen KI-Assistenten nach den Diensten in deinem Netzwerk. Er startet einen neuen Scan, wenn du wissen willst, was es in der Nähe gibt.
 • Deine Wahl der KI: Apple Intelligence auf dem Gerät oder ein Cloud-KI-Anbieter mit deinem eigenen API-Schlüssel und einer stets aktuellen Modellauswahl.
-• Einblicke: Ein Tippen auf der Seite eines Dienstes oder der Bibliothek erklärt, wofür er da ist.
+• Mehr erfahren: Ein Tippen auf der Seite eines Dienstes oder der Bibliothek erklärt, wofür er da ist.
 • Ein neuer Look: ein Ambient-Hintergrund auf jedem Tab, mit einem Schalter zum Ausschalten.
 • Eine Liste „In der Nähe“, sortiert nach Gerät oder Diensttyp, mit Filtern und animierter Sortierung.
 • Quer- und Breitformat-Layouts auf dem iPhone sowie bessere Layouts auf iPad und Mac.
@@ -453,13 +453,13 @@ Alles Neue in Version 4
 **Japanese:**
 
 ```text
-4.11の新機能
-チャットに「停止」ボタンが加わり、作成中の返答を途中で止められるようになりました。特定のサービスを指定したショートカットは、KozBonを再起動したあとも同じサービスを見つけられます。また、ブロードキャストの停止で処理が止まったままになる問題を修正しました。 アプリの外で開くリンクは同じ矢印にそろい、アラビア語とヘブライ語では正しい向きで表示されます。また、KozBonはAppleの強化されたメモリ保護のもとで動作するようになりました。
+4.12の新機能
+サービスとライブラリのページにある「インサイト」ボタンは「詳しく見る」になり、ページを初めて開いたときにアニメーションで表示されます。近くのサービスの説明では、そのサービスを提供しているデバイスの種類やアドレス、TXTレコードの内容についても説明するようになりました。また、KozBonはメモリタグ付け（Memory Tagging）を有効にし、最新のiPhone、iPad、Macでメモリのエラーを検出します。
 
 バージョン4の新機能まとめ
 • チャット：ネットワーク上のサービスについてAIアシスタントに質問できます。周りに何があるかを尋ねると、新たにスキャンを実行します。
 • AIを選べる：デバイス上のApple Intelligence、または自分のAPIキーで使うクラウドAIプロバイダ。モデルの選択肢も常に最新です。
-• インサイト：サービスやライブラリのページでタップするだけで、その役割を説明します。
+• 詳しく見る：サービスやライブラリのページでタップするだけで、その役割を説明します。
 • 新しいデザイン：すべてのタブにアンビエント背景。スイッチでオフにもできます。
 • 「近く」のリストをデバイス別またはサービスの種類別に整理。フィルタとアニメーション付きの並べ替えにも対応。
 • iPhoneで横向きとワイドレイアウトに対応し、iPadとMacのレイアウトも改善。
@@ -473,13 +473,13 @@ Alles Neue in Version 4
 **Chinese (Simplified):**
 
 ```text
-4.11 新功能
-“聊天”新增“停止”按钮，可以在回复生成过程中随时结束。指向特定服务的快捷指令在 KozBon 重新启动后也能再次找到该服务，停止广播时也不会再卡住。 在 App 外打开的链接现在使用同一个箭头，并在阿拉伯语和希伯来语中指向正确的方向。KozBon 现在还会在 Apple 增强的内存保护下运行。
+4.12 新功能
+服务和资料库页面上的“洞察”按钮现已更名为“了解更多”，首次打开页面时会以动画形式出现。它对附近服务的解释现在还会介绍提供该服务的设备，例如设备类型和地址，以及其 TXT 记录所表达的信息。KozBon 还启用了内存标记（Memory Tagging），可在最新的 iPhone、iPad 和 Mac 机型上检测内存错误。
 
 版本 4 全部新功能
 • 聊天：向 AI 助手询问你网络中的服务。当你问周围有什么时，它会重新扫描一次。
 • 自选 AI：设备端的 Apple Intelligence，或使用你自己的 API 密钥接入云端 AI 提供商，模型选择器始终保持最新。
-• 洞察：在服务或资料库页面轻点一下，即可了解它的用途。
+• 了解更多：在服务或资料库页面轻点一下，即可了解它的用途。
 • 全新外观：每个标签页都有氛围背景，并可通过开关关闭。
 • “附近”列表可按设备或服务类型分组，支持筛选和动画排序。
 • iPhone 支持横屏和宽屏布局，iPad 和 Mac 的布局也更出色。
@@ -493,13 +493,13 @@ Alles Neue in Version 4
 **Arabic:**
 
 ```text
-الجديد في 4.11
-أصبح في الدردشة زر «إيقاف» لإنهاء الرد أثناء كتابته. وتعثر الاختصارات التي تشير إلى خدمة معيّنة عليها مجددًا بعد إعادة تشغيل KozBon، ولم يعد إيقاف البث يتعثّر. تستخدم الروابط التي تُفتح خارج التطبيق السهم نفسه، ويشير إلى الاتجاه الصحيح في العربية والعبرية. كما يعمل KozBon الآن مع حماية الذاكرة المعزّزة من Apple.
+الجديد في 4.12
+أصبح اسم زر «رؤى» في صفحات الخدمات والمكتبة «معرفة المزيد»، ويظهر بحركة متحركة أول مرة تفتح فيها الصفحة. وعند شرح خدمة قريبة، يصف الآن أيضًا الجهاز الذي يقدّمها، مثل نوعه وعناوينه، وما تقوله سجلات TXT الخاصة به. كما يفعّل KozBon وسم الذاكرة (Memory Tagging)، الذي يكتشف أخطاء الذاكرة على أحدث طرازات iPhone وiPad وMac.
 
 كل جديد الإصدار 4
 • المحادثة: اسأل مساعد ذكاء اصطناعي عن الخدمات على شبكتك. يُجري فحصًا جديدًا عندما تسأل عمّا حولك.
 • اختر الذكاء الاصطناعي الذي تريده: Apple Intelligence على الجهاز، أو مزوّد ذكاء اصطناعي سحابي بمفتاح API الخاص بك مع قائمة نماذج محدّثة دائمًا.
-• رؤى: نقرة واحدة في صفحة خدمة أو في المكتبة تشرح وظيفتها.
+• معرفة المزيد: نقرة واحدة في صفحة خدمة أو في المكتبة تشرح وظيفتها.
 • مظهر جديد: خلفية محيطية في كل علامة تبويب، مع مفتاح لإيقافها.
 • قائمة «قريبة» منظّمة حسب الجهاز أو نوع الخدمة، مع عوامل تصفية وفرز متحرّك.
 • تخطيطات أفقية وعريضة على iPhone، وتخطيطات أفضل على iPad وMac.
@@ -513,13 +513,13 @@ Alles Neue in Version 4
 **Hebrew:**
 
 ```text
-חדש ב-4.11
-בצ׳אט יש עכשיו כפתור ״עצור״, כדי לעצור תשובה בזמן שהיא עוד נכתבת. קיצורים שמצביעים על שירות מסוים מוצאים אותו שוב אחרי ש-KozBon מופעלת מחדש, והפסקת שידור כבר לא נתקעת. קישורים שנפתחים מחוץ לאפליקציה מציגים עכשיו אותו חץ, שמצביע לכיוון הנכון בערבית ובעברית. בנוסף, KozBon פועלת עכשיו עם הגנות הזיכרון המחוזקות של Apple.
+חדש ב-4.12
+הכפתור ״תובנות״ בדפי השירותים והספרייה נקרא עכשיו ״מידע נוסף״, והוא מופיע בהנפשה בפעם הראשונה שפותחים דף. ההסבר שלו על שירות בקרבת מקום מתאר עכשיו גם את המכשיר שמציע אותו, למשל איזה סוג מכשיר הוא ומה הכתובות שלו, ומה אומרות רשומות ה-TXT שלו. בנוסף, KozBon מפעילה תיוג זיכרון (Memory Tagging), שמזהה שגיאות זיכרון בדגמי iPhone‏, iPad ו-Mac החדשים ביותר.
 
 כל החידושים בגרסה 4
 • צ'אט: שאלו עוזר בינה מלאכותית על השירותים ברשת שלכם. הוא מריץ סריקה חדשה כשאתם שואלים מה יש בסביבה.
 • בינה מלאכותית לבחירתכם: Apple Intelligence במכשיר, או ספק בינה מלאכותית בענן עם מפתח API משלכם ובורר מודלים שמתעדכן תמיד.
-• תובנות: הקשה אחת בדף של שירות או בספרייה מסבירה מה הוא עושה.
+• מידע נוסף: הקשה אחת בדף של שירות או בספרייה מסבירה מה הוא עושה.
 • מראה חדש: רקע אווירה בכל לשונית, עם מתג לכיבוי.
 • רשימת ״בקרבת מקום״ מאורגנת לפי מכשיר או לפי סוג שירות, עם מסננים ומיון מונפש.
 • פריסות לרוחב ופריסות רחבות ב-iPhone, ופריסות משופרות ב-iPad וב-Mac.

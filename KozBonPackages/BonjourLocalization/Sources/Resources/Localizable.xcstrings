@@ -30329,6 +30329,60 @@
           }
         }
       }
+    },
+    "The Insights button on service and library pages is now called Learn more, and it animates into view the first time you open a page. Its explanation of a nearby service now also covers the device behind it, such as what kind of device it is and its addresses, and what its TXT records say.\n\nKozBon also turns on Memory Tagging, which catches memory errors on the newest iPhone, iPad, and Mac models." : {
+      "comment" : "What's New summary for KozBon 4.12.0. The English text is the key.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Insights button on service and library pages is now called Learn more, and it animates into view the first time you open a page. Its explanation of a nearby service now also covers the device behind it, such as what kind of device it is and its addresses, and what its TXT records say.\n\nKozBon also turns on Memory Tagging, which catches memory errors on the newest iPhone, iPad, and Mac models."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El botón Información de las páginas de servicios y de la biblioteca ahora se llama Más información y aparece con una animación la primera vez que abres una página. Su explicación de un servicio cercano ahora también describe el dispositivo que lo ofrece, como qué tipo de dispositivo es y sus direcciones, y lo que dicen sus registros TXT.\n\nAdemás, KozBon activa el etiquetado de memoria (Memory Tagging), que detecta errores de memoria en los modelos más recientes de iPhone, iPad y Mac."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le bouton Aperçus des pages de service et de la bibliothèque s'appelle désormais En savoir plus et s'anime la première fois que vous ouvrez une page. Son explication d'un service à proximité décrit aussi l'appareil qui le propose, comme son type et ses adresses, ainsi que ce qu'indiquent ses enregistrements TXT.\n\nKozBon active aussi le marquage mémoire (Memory Tagging), qui détecte les erreurs de mémoire sur les modèles d'iPhone, d'iPad et de Mac les plus récents."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schaltfläche „Einblicke“ auf Dienst- und Bibliotheksseiten heißt jetzt „Mehr erfahren“ und wird beim ersten Öffnen einer Seite animiert eingeblendet. Ihre Erklärung zu einem Dienst in der Nähe beschreibt jetzt auch das Gerät dahinter, etwa um welche Art von Gerät es sich handelt und welche Adressen es hat, und was seine TXT-Einträge aussagen.\n\nAußerdem aktiviert KozBon Memory Tagging, das Speicherfehler auf den neuesten iPhone-, iPad- und Mac-Modellen erkennt."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービスとライブラリのページにある「インサイト」ボタンは「詳しく見る」になり、ページを初めて開いたときにアニメーションで表示されます。近くのサービスの説明では、そのサービスを提供しているデバイスの種類やアドレス、TXTレコードの内容についても説明するようになりました。\n\nまた、KozBonはメモリタグ付け（Memory Tagging）を有効にし、最新のiPhone、iPad、Macでメモリのエラーを検出します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务和资料库页面上的“洞察”按钮现已更名为“了解更多”，首次打开页面时会以动画形式出现。它对附近服务的解释现在还会介绍提供该服务的设备，例如设备类型和地址，以及其 TXT 记录所表达的信息。\n\nKozBon 还启用了内存标记（Memory Tagging），可在最新的 iPhone、iPad 和 Mac 机型上检测内存错误。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أصبح اسم زر «رؤى» في صفحات الخدمات والمكتبة «معرفة المزيد»، ويظهر بحركة متحركة أول مرة تفتح فيها الصفحة. وعند شرح خدمة قريبة، يصف الآن أيضًا الجهاز الذي يقدّمها، مثل نوعه وعناوينه، وما تقوله سجلات TXT الخاصة به.\n\nكما يفعّل KozBon وسم الذاكرة (Memory Tagging)، الذي يكتشف أخطاء الذاكرة على أحدث طرازات iPhone وiPad وMac."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכפתור ״תובנות״ בדפי השירותים והספרייה נקרא עכשיו ״מידע נוסף״, והוא מופיע בהנפשה בפעם הראשונה שפותחים דף. ההסבר שלו על שירות בקרבת מקום מתאר עכשיו גם את המכשיר שמציע אותו, למשל איזה סוג מכשיר הוא ומה הכתובות שלו, ומה אומרות רשומות ה-TXT שלו.\n\nבנוסף, KozBon מפעילה תיוג זיכרון (Memory Tagging), שמזהה שגיאות זיכרון בדגמי iPhone‏, iPad ו-Mac החדשים ביותר."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
