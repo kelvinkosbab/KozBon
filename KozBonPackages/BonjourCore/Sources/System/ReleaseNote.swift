@@ -94,6 +94,21 @@ public enum ReleaseNotes {
     /// Newest-first releases since 3.0.
     public static let all: [ReleaseNote] = [
         ReleaseNote(
+            version: "4.12.0",
+            // swiftlint:disable:next line_length
+            summary: "The Insights button on service and library pages is now called Learn more, and it animates into view the first time you open a page. Its explanation of a nearby service now also covers the device behind it, such as what kind of device it is and its addresses, and what its TXT records say.\n\nKozBon also turns on Memory Tagging, which catches memory errors on the newest iPhone, iPad, and Mac models.",
+            highlights: [
+                // swiftlint:disable:next line_length
+                "The Insights button on service and library pages is now Learn more. The first time a page appears, the title slides open and a gradient sweeps across it; with Reduce Motion it shows the full label without animation. The explanation sheet's title matches the button.",
+                // swiftlint:disable:next line_length
+                "Learn more on a nearby service explains the device too: what kind of device it is (its exact model when KozBon can identify one), its name, host name, and addresses, and what each of its TXT records says about it.",
+                // swiftlint:disable:next line_length
+                "Opening Learn more, or the Enable Apple Intelligence and Sign in prompts it can show, plays a haptic.",
+                // swiftlint:disable:next line_length
+                "KozBon turns on Memory Tagging (checked allocations), which stops memory-safety errors at runtime on A19, M5, and later chips."
+            ]
+        ),
+        ReleaseNote(
             version: "4.11.0",
             // swiftlint:disable:next line_length
             summary: "Chat has a Stop button, so you can end a reply while it's still being written. Shortcuts that point at a specific service find it again after KozBon restarts, and stopping a broadcast no longer gets stuck.\n\nLinks that open outside the app share one arrow, which points the right way in Arabic and Hebrew. KozBon also now runs with Apple's strengthened memory protections.",
