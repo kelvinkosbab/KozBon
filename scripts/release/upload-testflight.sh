@@ -77,13 +77,16 @@ echo "==> Archiving"
 # KozBonPackages modules, so without this command-line override they build
 # arm64 only and the app fails with "Unable to resolve module dependency:
 # 'AppCore'". Passing it here applies it to every target, packages included.
+# The KozBon target sets ENABLE_POINTER_AUTHENTICATION = NO so Xcode device
+# runs build arm64 to match the packages; the override restores arm64e here.
 xcodebuild archive \
     -workspace KozBon.xcworkspace \
     -scheme KozBon \
     -destination "$DESTINATION" \
     -archivePath "$ARCHIVE_PATH" \
     -allowProvisioningUpdates \
-    ENABLE_ENHANCED_SECURITY=YES
+    ENABLE_ENHANCED_SECURITY=YES \
+    ENABLE_POINTER_AUTHENTICATION=YES
 
 echo "==> Exporting"
 xcodebuild -exportArchive \

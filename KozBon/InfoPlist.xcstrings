@@ -1,6 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Cause Bon" : {
+      "comment" : "Alternative app name Siri listens for (INAlternativeAppName). A spoken variant of the brand name, do not translate.",
+      "shouldTranslate" : false
+    },
     "CFBundleDisplayName" : {
       "comment" : "Bundle display name. Product brand name, do not translate.",
       "extractionState" : "extracted_with_value",
@@ -25,6 +29,18 @@
           }
         }
       },
+      "shouldTranslate" : false
+    },
+    "kahz bahn" : {
+      "comment" : "Pronunciation hint for Siri (INAlternativeAppNamePronunciationHint). Phonetic spelling of the brand name, do not translate.",
+      "shouldTranslate" : false
+    },
+    "Kos Bon" : {
+      "comment" : "Alternative app name Siri listens for (INAlternativeAppName). A spoken variant of the brand name, do not translate.",
+      "shouldTranslate" : false
+    },
+    "Koz Bon" : {
+      "comment" : "Alternative app name Siri listens for (INAlternativeAppName). A spoken variant of the brand name, do not translate.",
       "shouldTranslate" : false
     },
     "NSLocalNetworkUsageDescription" : {
