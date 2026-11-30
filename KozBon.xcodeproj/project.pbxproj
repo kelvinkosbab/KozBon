@@ -10,14 +10,14 @@
 		B6CE1D321E1208C1003D4FFA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B6CE1D311E1208C1003D4FFA /* Assets.xcassets */; };
 		B6CE1D4A1E120AF8003D4FFA /* service-names-port-numbers.csv in Resources */ = {isa = PBXBuildFile; fileRef = B6CE1D491E120AF8003D4FFA /* service-names-port-numbers.csv */; };
 		F6240E692A92CF0600951875 /* KozBonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6240E682A92CF0600951875 /* KozBonApp.swift */; };
-		F6SHCT0BF0001 /* KozBonAppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6SHCT0FR0001 /* KozBonAppShortcuts.swift */; };
 		F690B5FB2561E9B600902DAB /* NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F690B5FA2561E9B600902DAB /* NetworkExtension.framework */; };
 		F6INFO0BF0001 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6INFO0FR0001 /* InfoPlist.xcstrings */; };
-		F6SHRT0BF0001 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6SHRT0FR0001 /* AppShortcuts.xcstrings */; };
-		F6LOCL0BF0001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6LOCL0FR0001 /* Localizable.xcstrings */; };
 		F6KOZPKG0BF0006 /* BonjourAppIntents in Frameworks */ = {isa = PBXBuildFile; productRef = F6KOZPKG0PD0006 /* BonjourAppIntents */; };
 		F6KOZPKG0BF0007 /* AppCore in Frameworks */ = {isa = PBXBuildFile; productRef = F6KOZPKG0PD0007 /* AppCore */; };
+		F6LOCL0BF0001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6LOCL0FR0001 /* Localizable.xcstrings */; };
 		F6PRIV0BF0001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F6PRIV0FR0001 /* PrivacyInfo.xcprivacy */; };
+		F6SHCT0BF0001 /* KozBonAppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6SHCT0FR0001 /* KozBonAppShortcuts.swift */; };
+		F6SHRT0BF0001 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F6SHRT0FR0001 /* AppShortcuts.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -26,14 +26,14 @@
 		B6CE1D361E1208C1003D4FFA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B6CE1D491E120AF8003D4FFA /* service-names-port-numbers.csv */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "service-names-port-numbers.csv"; sourceTree = "<group>"; };
 		F6240E682A92CF0600951875 /* KozBonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KozBonApp.swift; sourceTree = "<group>"; };
-		F6SHCT0FR0001 /* KozBonAppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KozBonAppShortcuts.swift; sourceTree = "<group>"; };
 		F62EDC5E255B9D25003E5178 /* KozBon.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KozBon.entitlements; sourceTree = "<group>"; };
 		F6781EF72694C5F6009B79F7 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		F690B5FA2561E9B600902DAB /* NetworkExtension.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = NetworkExtension.framework; path = System/Library/Frameworks/NetworkExtension.framework; sourceTree = SDKROOT; };
 		F6INFO0FR0001 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
-		F6SHRT0FR0001 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		F6LOCL0FR0001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		F6PRIV0FR0001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F6SHCT0FR0001 /* KozBonAppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KozBonAppShortcuts.swift; sourceTree = "<group>"; };
+		F6SHRT0FR0001 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,7 +125,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 1600;
-				LastUpgradeCheck = 2630;
+				LastUpgradeCheck = 2710;
 				ORGANIZATIONNAME = Kozinga;
 				TargetAttributes = {
 					B6CE1D231E1208C1003D4FFA = {
@@ -293,8 +293,8 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 6SS93B87P2;
-				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -325,6 +325,7 @@
 				CURRENT_PROJECT_VERSION = 136;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_POINTER_AUTHENTICATION = NO;
 				INFOPLIST_FILE = KozBon/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -355,6 +356,7 @@
 				CURRENT_PROJECT_VERSION = 136;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_POINTER_AUTHENTICATION = NO;
 				INFOPLIST_FILE = KozBon/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
