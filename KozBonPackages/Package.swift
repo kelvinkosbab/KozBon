@@ -73,7 +73,6 @@ let package = Package(
         .library(name: "BonjourUI", targets: ["BonjourUI"]),
         .library(name: "BonjourAppIntents", targets: ["BonjourAppIntents"]),
         .library(name: "AppCore", targets: ["AppCore"]),
-        .library(name: "LocalNetworkMonitor", targets: ["LocalNetworkMonitor"]),
         .library(name: "InternetConnectivity", targets: ["InternetConnectivity"])
     ],
     dependencies: [
@@ -97,23 +96,23 @@ let package = Package(
         dependencies: ["BonjourCore", "BonjourStorage", "BonjourLocalization"]
     )
     + makeTargets(
-        name: "LocalNetworkMonitor",
-        // Pulls in BasicSwiftUtilities directly (not through
-        // BonjourCore — LocalNetworkMonitor is a low-level
-        // module and shouldn't take a transitive dep on Bonjour
-        // domain code) so it can use the `Logger` wrapper
-        // shipped by Core.
-        dependencies: [.product(name: "Core", package: "Core")]
-    )
-    + makeTargets(
         name: "InternetConnectivity",
-        // Same low-level shape as LocalNetworkMonitor: Core for the
-        // `Logger` wrapper and nothing from the Bonjour domain.
+        // A low-level module: Core for the `Logger` wrapper and
+        // nothing from the Bonjour domain.
         dependencies: [.product(name: "Core", package: "Core")]
     )
     + makeTargets(
         name: "BonjourScanning",
-        dependencies: ["BonjourCore", "BonjourModels", "LocalNetworkMonitor"]
+        // LocalNetworkMonitor comes from BasicSwiftUtilities. The
+        // Testing product is a regular dependency because
+        // `DependencyContainer`'s test initializer builds a
+        // `MockLocalNetworkMonitor`.
+        dependencies: [
+            "BonjourCore",
+            "BonjourModels",
+            .product(name: "LocalNetworkMonitor", package: "Core"),
+            .product(name: "LocalNetworkMonitorTesting", package: "Core")
+        ]
     )
     + makeTargets(
         name: "BonjourAICore",
@@ -243,7 +242,7 @@ let package = Package(
             "BonjourModels",
             "BonjourScanning",
             "BonjourLocalization",
-            "LocalNetworkMonitor",
+            .product(name: "LocalNetworkMonitor", package: "Core"),
             "InternetConnectivity"
         ]
     )

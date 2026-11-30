@@ -45,7 +45,7 @@ The `KozBon` scheme has no test action configured; all tests run through SPM.
 
 `KozBon.xcworkspace` contains:
 - `KozBon.xcodeproj` — the app target (2 Swift files)
-- `KozBonPackages/` — local SPM package (16 modules)
+- `KozBonPackages/` — local SPM package (15 modules)
 
 ### App Target (KozBon/)
 
@@ -64,7 +64,7 @@ Each module follows the `{name}/Sources` and `{name}/Tests` layout:
 | Module | Purpose | Key Types |
 |--------|---------|-----------|
 | **AppCore** | Root scene, its view model, macOS menu commands, top-level tab destinations | `AppCoreScene`, `AppCoreViewModel`, `TopLevelDestination` |
-| **LocalNetworkMonitor** | `NWPathMonitor`-backed Wi-Fi / Ethernet path check so Discover can explain why a scan can't reach anything | `LocalNetworkMonitor`, its `@MainActor` protocol + mock |
+| *LocalNetworkMonitor* | Not a KozBon module: comes from BasicSwiftUtilities (`LocalNetworkMonitor` + `LocalNetworkMonitorTesting` products). `NWPathMonitor`-backed Wi-Fi / Ethernet path check so Discover can explain why a scan can't reach anything; `BonjourScanning` re-exports both | `LocalNetworkMonitor`, `LocalNetworkMonitorProtocol`, `MockLocalNetworkMonitor` |
 | **InternetConnectivity** | `NWPathMonitor`-backed internet reachability, the `ConnectivityRequirement` features declare, and `URLError` offline classification. Gates the cloud AI backends; Bonjour and Apple Intelligence never wait on it | `InternetConnectivityMonitor`, its `@MainActor @Observable` protocol + mock, `ConnectivityRequirement`, `ConnectivityFailure`, `EnvironmentValues.internetConnectivity` |
 | **BonjourCore** | Value types, constants, utilities | `Constants`, `TransportLayer`, `InternetAddress`, `Logger`, `Clipboard` |
 | **BonjourStorage** | Persistence — SwiftData preferences + Core Data custom-service-type store | `PreferencesStore`, `UserPreferences`, `CustomServiceType`, `MyCoreDataStack`, `MyDataManagerObject` |
@@ -85,7 +85,7 @@ Each module follows the `{name}/Sources` and `{name}/Tests` layout:
 ```
 App → AppCore, BonjourAppIntents
 AppCore → BonjourUI, BonjourAppIntents, BonjourAI, BonjourAIApple, BonjourAIAnthropic, BonjourAIGemini, BonjourAIOpenAI, BonjourScanning, BonjourModels, BonjourStorage, BonjourLocalization, BonjourCore, InternetConnectivity, Core, CoreUI
-BonjourAppIntents → BonjourAI, BonjourModels, BonjourScanning, BonjourLocalization, LocalNetworkMonitor, InternetConnectivity, BonjourCore
+BonjourAppIntents → BonjourAI, BonjourModels, BonjourScanning, BonjourLocalization, LocalNetworkMonitor (BasicSwiftUtilities), InternetConnectivity, BonjourCore
 BonjourUI → BonjourModels, BonjourScanning, BonjourLocalization, BonjourAI, BonjourAIApple, BonjourAIAnthropic, BonjourAIGemini, BonjourAIOpenAI, BonjourStorage, BonjourCore, InternetConnectivity, Core, CoreUI
 BonjourAI → BonjourAICore, BonjourAIApple, BonjourAIAnthropic, BonjourAIGemini, BonjourAIOpenAI, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
 BonjourAIApple → BonjourAICore, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
@@ -93,11 +93,10 @@ BonjourAIAnthropic → BonjourAICore, InternetConnectivity, BonjourCore, Bonjour
 BonjourAIGemini → BonjourAICore, InternetConnectivity, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
 BonjourAIOpenAI → BonjourAICore, InternetConnectivity, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
 BonjourAICore → InternetConnectivity, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
-BonjourScanning → BonjourCore, BonjourModels, LocalNetworkMonitor
+BonjourScanning → BonjourCore, BonjourModels, LocalNetworkMonitor + LocalNetworkMonitorTesting (BasicSwiftUtilities)
 BonjourModels → BonjourCore, BonjourStorage, BonjourLocalization
 BonjourStorage → BonjourCore
 BonjourLocalization → (Foundation only)
-LocalNetworkMonitor → Core
 InternetConnectivity → Core
 BonjourCore → Core (BasicSwiftUtilities)
 ```

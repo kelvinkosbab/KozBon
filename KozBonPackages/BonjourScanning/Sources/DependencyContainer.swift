@@ -8,6 +8,7 @@
 import SwiftUI
 import BonjourModels
 import LocalNetworkMonitor
+import LocalNetworkMonitorTesting
 
 // MARK: - DependencyContainer
 
