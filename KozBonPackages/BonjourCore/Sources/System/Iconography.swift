@@ -342,6 +342,7 @@ public enum Iconography {
     /// leaves the app for another app or a website. Every such row
     /// shows it through `ExternalLinkIndicator` (BonjourUI): Open
     /// Shortcuts, the GitHub repository row, and "Get an API key".
+    /// The chat error banner's open-the-website buttons show it too.
     /// `.forward` rather than `.right` so it mirrors in RTL.
     public static let externalLink = "arrow.up.forward.square"
 

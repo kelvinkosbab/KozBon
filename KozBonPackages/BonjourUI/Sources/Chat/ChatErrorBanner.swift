@@ -143,9 +143,18 @@ struct ChatErrorBanner: View {
             // orange accent and clashing with the red banner
             // context. The accessibility hint disambiguates URL
             // destinations by action kind.
+            // The same glyph as Settings' leave-the-app rows, so a
+            // banner button that opens the provider's site reads the
+            // same way. It takes the button's foreground, not the
+            // rows' grey, to stay legible on the red fill.
             Link(destination: url) {
-                Text(action.label)
-                    .font(.subheadline.weight(.semibold))
+                HStack(spacing: 4) {
+                    Text(action.label)
+                    Image.externalLink
+                        .imageScale(.small)
+                        .accessibilityHidden(true)
+                }
+                .font(.subheadline.weight(.semibold))
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.small)
