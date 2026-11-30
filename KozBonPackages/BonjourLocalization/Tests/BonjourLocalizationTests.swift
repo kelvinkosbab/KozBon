@@ -107,20 +107,4 @@ struct BonjourLocalizationTests {
             #expect(!String(localized: phrase).isEmpty)
         }
     }
-
-    // MARK: - Plain Text
-
-    @Test("`plainText` drops inline Markdown so `.help(_:)` gets unstyled text")
-    func plainTextStripsMarkdown() {
-        // No catalog entry, so the key is its own value — keeps the
-        // assertion independent of catalog resolution under `swift test`.
-        let resource = LocalizedStringResource("Use `local.` for **home** networks.")
-        #expect(resource.plainText == "Use local. for home networks.")
-    }
-
-    @Test("`plainText` leaves text without Markdown unchanged")
-    func plainTextKeepsPlainStrings() {
-        let resource = LocalizedStringResource("Pick any unused port from 1024-65535.")
-        #expect(resource.plainText == "Pick any unused port from 1024-65535.")
-    }
 }

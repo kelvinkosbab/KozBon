@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Core
 import BonjourAI
 import BonjourCore
 import BonjourLocalization
