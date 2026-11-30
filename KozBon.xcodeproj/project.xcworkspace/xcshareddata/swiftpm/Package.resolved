@@ -6,8 +6,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kelvinkosbab/Core.git",
       "state" : {
-        "revision" : "583c99bf314f4f71a149a163c23abec86d38bfbf",
-        "version" : "1.0.1"
+        "revision" : "1328e27931206bf98e4dbf13dea8f5178a686103"
       }
     }
   ],

@@ -77,7 +77,12 @@ let package = Package(
         .library(name: "InternetConnectivity", targets: ["InternetConnectivity"])
     ],
     dependencies: [
-        .package(url: "https://github.com/kelvinkosbab/Core.git", from: "1.0.1")
+        // Pinned to a revision because BasicSwiftUtilities has no tag
+        // newer than 1.0.1 yet; switch back to `from:` once one ships.
+        .package(
+            url: "https://github.com/kelvinkosbab/Core.git",
+            revision: "1328e27931206bf98e4dbf13dea8f5178a686103"
+        )
     ],
     targets: makeTargets(
         name: "BonjourCore",
