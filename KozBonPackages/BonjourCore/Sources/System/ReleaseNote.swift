@@ -94,6 +94,17 @@ public enum ReleaseNotes {
     /// Newest-first releases since 3.0.
     public static let all: [ReleaseNote] = [
         ReleaseNote(
+            version: "4.12.1",
+            // swiftlint:disable:next line_length
+            summary: "When Chat shows an error with a button that opens a provider's billing or status page, the button now shows the same arrow as other links that open outside the app.\n\nOn Mac, the tooltips for the port and domain fields on the Broadcast form now show their hints as plain text.",
+            highlights: [
+                // swiftlint:disable:next line_length
+                "Buttons on Chat's error banner that open a provider's billing or status page show the external-link arrow used by the Open Shortcuts, KozBon on GitHub, and Get an API key rows, so it's clear they leave the app.",
+                // swiftlint:disable:next line_length
+                "On Mac, hovering the Broadcast form's port and domain fields shows their hints as plain text; the domain hint previously carried Markdown styling that tooltips can't show."
+            ]
+        ),
+        ReleaseNote(
             version: "4.12.0",
             // swiftlint:disable:next line_length
             summary: "The Insights button on service and library pages is now called Learn more, and it animates into view the first time you open a page. Its explanation of a nearby service now also covers the device behind it, such as what kind of device it is and its addresses, and what its TXT records say.\n\nKozBon also turns on Memory Tagging, which catches memory errors on the newest iPhone, iPad, and Mac models.",

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.12.1] - 2026-12-06
+
+### Changed
+
+- Buttons on Chat's error banner that open a provider's billing or status page show the external-link arrow, like the other rows that leave the app (#116).
+- BasicSwiftUtilities is updated to its latest main, and KozBon now uses its shared LocalNetworkMonitor and plain-text helper (#114).
+
+### Fixed
+
+- On macOS, the Broadcast form's port and domain tooltips pass plain text to `.help`, fixing SwiftUI's "Only unstyled text" assertion on the domain hint (#113).
+- Device builds run from Xcode link the packages again with Enhanced Security on, while TestFlight archives stay arm64e (#115).
+
 ## [4.12.0] - 2026-11-28
 
 ### Changed

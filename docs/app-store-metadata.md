@@ -366,15 +366,15 @@ KozBon מאתר ומסביר את השירותים שמכשירים מפרסמי
 • תמיכה ב-VoiceOver, בגופן דינמי ובהפחתת תנועה
 • זמין בעברית, אנגלית, ספרדית, צרפתית, גרמנית, יפנית, סינית פשוטה וערבית
 
-## What's New in This Version (4.12)
+## What's New in This Version (4.12.1)
 
 Use the same text on every platform. It recaps all of version 4, so platforms that skipped a release are covered too. Paste each language's block as is; the bullets are plain text.
 
 **English (U.S.):**
 
 ```text
-New in 4.12
-The Insights button on service and library pages is now called Learn more, and it animates into view the first time you open a page. Its explanation of a nearby service now also covers the device behind it, such as what kind of device it is and its addresses, and what its TXT records say. KozBon also turns on Memory Tagging, which catches memory errors on the newest iPhone, iPad, and Mac models.
+New in 4.12.1
+When Chat shows an error with a button that opens a provider's billing or status page, the button now shows the same arrow as other links that open outside the app. On Mac, the tooltips for the port and domain fields on the Broadcast form now show their hints as plain text.
 
 Everything new in version 4
 • Chat: ask an AI assistant about the services on your network. It runs a fresh scan when you ask what's out there.
@@ -393,8 +393,8 @@ Everything new in version 4
 **Spanish (Spain):**
 
 ```text
-Novedades de la 4.12
-El botón Información de las páginas de servicios y de la biblioteca ahora se llama Más información y aparece con una animación la primera vez que abres una página. Su explicación de un servicio cercano ahora también describe el dispositivo que lo ofrece, como qué tipo de dispositivo es y sus direcciones, y lo que dicen sus registros TXT. Además, KozBon activa el etiquetado de memoria (Memory Tagging), que detecta errores de memoria en los modelos más recientes de iPhone, iPad y Mac.
+Novedades de la 4.12.1
+Cuando el Chat muestra un error con un botón que abre la página de facturación o de estado de un proveedor, ese botón ahora muestra la misma flecha que los demás enlaces que se abren fuera de la app. En el Mac, las descripciones emergentes de los campos de puerto y dominio del formulario de difusión ahora muestran sus indicaciones como texto sin formato.
 
 Todo lo nuevo de la versión 4
 • Chat: pregunta a un asistente de IA por los servicios de tu red. Hace un escaneo nuevo cuando preguntas qué hay a tu alrededor.
@@ -413,8 +413,8 @@ Todo lo nuevo de la versión 4
 **French:**
 
 ```text
-Nouveautés de la 4.12
-Le bouton Aperçus des pages de service et de la bibliothèque s'appelle désormais En savoir plus et s'anime la première fois que vous ouvrez une page. Son explication d'un service à proximité décrit aussi l'appareil qui le propose, comme son type et ses adresses, ainsi que ce qu'indiquent ses enregistrements TXT. KozBon active aussi le marquage mémoire (Memory Tagging), qui détecte les erreurs de mémoire sur les modèles d'iPhone, d'iPad et de Mac les plus récents.
+Nouveautés de la 4.12.1
+Lorsque le Chat affiche une erreur avec un bouton qui ouvre la page de facturation ou d'état d'un fournisseur, ce bouton affiche désormais la même flèche que les autres liens qui s'ouvrent hors de l'app. Sur Mac, les infobulles des champs Port et Domaine du formulaire de diffusion affichent désormais leurs indications en texte brut.
 
 Toutes les nouveautés de la version 4
 • Chat : interrogez un assistant IA sur les services de votre réseau. Il lance un nouveau scan quand vous demandez ce qui vous entoure.
@@ -433,8 +433,8 @@ Toutes les nouveautés de la version 4
 **German:**
 
 ```text
-Neu in 4.12
-Die Schaltfläche „Einblicke“ auf Dienst- und Bibliotheksseiten heißt jetzt „Mehr erfahren“ und wird beim ersten Öffnen einer Seite animiert eingeblendet. Ihre Erklärung zu einem Dienst in der Nähe beschreibt jetzt auch das Gerät dahinter, etwa um welche Art von Gerät es sich handelt und welche Adressen es hat, und was seine TXT-Einträge aussagen. Außerdem aktiviert KozBon Memory Tagging, das Speicherfehler auf den neuesten iPhone-, iPad- und Mac-Modellen erkennt.
+Neu in 4.12.1
+Wenn der Chat einen Fehler mit einer Taste anzeigt, die die Abrechnungs- oder Statusseite eines Anbieters öffnet, zeigt diese Taste jetzt denselben Pfeil wie andere Links, die außerhalb der App geöffnet werden. Auf dem Mac zeigen die Tooltips der Felder für Port und Domain im Übertragungsformular ihre Hinweise jetzt als reinen Text.
 
 Alles Neue in Version 4
 • Chat: Frag einen KI-Assistenten nach den Diensten in deinem Netzwerk. Er startet einen neuen Scan, wenn du wissen willst, was es in der Nähe gibt.
@@ -453,8 +453,8 @@ Alles Neue in Version 4
 **Japanese:**
 
 ```text
-4.12の新機能
-サービスとライブラリのページにある「インサイト」ボタンは「詳しく見る」になり、ページを初めて開いたときにアニメーションで表示されます。近くのサービスの説明では、そのサービスを提供しているデバイスの種類やアドレス、TXTレコードの内容についても説明するようになりました。また、KozBonはメモリタグ付け（Memory Tagging）を有効にし、最新のiPhone、iPad、Macでメモリのエラーを検出します。
+4.12.1の新機能
+チャットに表示されるエラーで、プロバイダの請求ページやステータスページを開くボタンに、アプリの外で開くほかのリンクと同じ矢印が表示されるようになりました。Macでは、ブロードキャストのフォームにあるポートとドメインのフィールドのツールチップが、ヒントをプレーンテキストで表示するようになりました。
 
 バージョン4の新機能まとめ
 • チャット：ネットワーク上のサービスについてAIアシスタントに質問できます。周りに何があるかを尋ねると、新たにスキャンを実行します。
@@ -473,8 +473,8 @@ Alles Neue in Version 4
 **Chinese (Simplified):**
 
 ```text
-4.12 新功能
-服务和资料库页面上的“洞察”按钮现已更名为“了解更多”，首次打开页面时会以动画形式出现。它对附近服务的解释现在还会介绍提供该服务的设备，例如设备类型和地址，以及其 TXT 记录所表达的信息。KozBon 还启用了内存标记（Memory Tagging），可在最新的 iPhone、iPad 和 Mac 机型上检测内存错误。
+4.12.1 新功能
+“聊天”显示错误时，用于打开服务提供方账单或状态页面的按钮现在会显示与其他在 App 外打开的链接相同的箭头。在 Mac 上，广播表单中端口和域字段的工具提示现在以纯文本显示提示内容。
 
 版本 4 全部新功能
 • 聊天：向 AI 助手询问你网络中的服务。当你问周围有什么时，它会重新扫描一次。
@@ -493,8 +493,8 @@ Alles Neue in Version 4
 **Arabic:**
 
 ```text
-الجديد في 4.12
-أصبح اسم زر «رؤى» في صفحات الخدمات والمكتبة «معرفة المزيد»، ويظهر بحركة متحركة أول مرة تفتح فيها الصفحة. وعند شرح خدمة قريبة، يصف الآن أيضًا الجهاز الذي يقدّمها، مثل نوعه وعناوينه، وما تقوله سجلات TXT الخاصة به. كما يفعّل KozBon وسم الذاكرة (Memory Tagging)، الذي يكتشف أخطاء الذاكرة على أحدث طرازات iPhone وiPad وMac.
+الجديد في 4.12.1
+عندما تعرض الدردشة خطأً مع زر يفتح صفحة الفوترة أو صفحة الحالة لدى المزوّد، يعرض هذا الزر الآن السهم نفسه الذي تعرضه الروابط الأخرى التي تُفتح خارج التطبيق. على Mac، تعرض تلميحات حقلي المنفذ والنطاق في نموذج البث إرشاداتها الآن كنص عادي.
 
 كل جديد الإصدار 4
 • المحادثة: اسأل مساعد ذكاء اصطناعي عن الخدمات على شبكتك. يُجري فحصًا جديدًا عندما تسأل عمّا حولك.
@@ -513,8 +513,8 @@ Alles Neue in Version 4
 **Hebrew:**
 
 ```text
-חדש ב-4.12
-הכפתור ״תובנות״ בדפי השירותים והספרייה נקרא עכשיו ״מידע נוסף״, והוא מופיע בהנפשה בפעם הראשונה שפותחים דף. ההסבר שלו על שירות בקרבת מקום מתאר עכשיו גם את המכשיר שמציע אותו, למשל איזה סוג מכשיר הוא ומה הכתובות שלו, ומה אומרות רשומות ה-TXT שלו. בנוסף, KozBon מפעילה תיוג זיכרון (Memory Tagging), שמזהה שגיאות זיכרון בדגמי iPhone‏, iPad ו-Mac החדשים ביותר.
+חדש ב-4.12.1
+כשהצ׳אט מציג שגיאה עם כפתור שפותח את דף החיוב או דף הסטטוס של ספק, הכפתור מציג עכשיו את אותו חץ שמוצג בקישורים אחרים שנפתחים מחוץ לאפליקציה. ב-Mac, תיאורי הכלים של שדות הפורט והדומיין בטופס השידור מציגים עכשיו את ההנחיות שלהם כטקסט רגיל.
 
 כל החידושים בגרסה 4
 • צ'אט: שאלו עוזר בינה מלאכותית על השירותים ברשת שלכם. הוא מריץ סריקה חדשה כשאתם שואלים מה יש בסביבה.

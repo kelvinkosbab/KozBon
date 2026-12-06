@@ -30383,6 +30383,60 @@
           }
         }
       }
+    },
+    "When Chat shows an error with a button that opens a provider's billing or status page, the button now shows the same arrow as other links that open outside the app.\n\nOn Mac, the tooltips for the port and domain fields on the Broadcast form now show their hints as plain text." : {
+      "comment" : "What's New summary for KozBon 4.12.1. The English text is the key.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When Chat shows an error with a button that opens a provider's billing or status page, the button now shows the same arrow as other links that open outside the app.\n\nOn Mac, the tooltips for the port and domain fields on the Broadcast form now show their hints as plain text."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando el Chat muestra un error con un botón que abre la página de facturación o de estado de un proveedor, ese botón ahora muestra la misma flecha que los demás enlaces que se abren fuera de la app.\n\nEn el Mac, las descripciones emergentes de los campos de puerto y dominio del formulario de difusión ahora muestran sus indicaciones como texto sin formato."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque le Chat affiche une erreur avec un bouton qui ouvre la page de facturation ou d'état d'un fournisseur, ce bouton affiche désormais la même flèche que les autres liens qui s'ouvrent hors de l'app.\n\nSur Mac, les infobulles des champs Port et Domaine du formulaire de diffusion affichent désormais leurs indications en texte brut."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn der Chat einen Fehler mit einer Taste anzeigt, die die Abrechnungs- oder Statusseite eines Anbieters öffnet, zeigt diese Taste jetzt denselben Pfeil wie andere Links, die außerhalb der App geöffnet werden.\n\nAuf dem Mac zeigen die Tooltips der Felder für Port und Domain im Übertragungsformular ihre Hinweise jetzt als reinen Text."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チャットに表示されるエラーで、プロバイダの請求ページやステータスページを開くボタンに、アプリの外で開くほかのリンクと同じ矢印が表示されるようになりました。\n\nMacでは、ブロードキャストのフォームにあるポートとドメインのフィールドのツールチップが、ヒントをプレーンテキストで表示するようになりました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“聊天”显示错误时，用于打开服务提供方账单或状态页面的按钮现在会显示与其他在 App 外打开的链接相同的箭头。\n\n在 Mac 上，广播表单中端口和域字段的工具提示现在以纯文本显示提示内容。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عندما تعرض الدردشة خطأً مع زر يفتح صفحة الفوترة أو صفحة الحالة لدى المزوّد، يعرض هذا الزر الآن السهم نفسه الذي تعرضه الروابط الأخرى التي تُفتح خارج التطبيق.\n\nعلى Mac، تعرض تلميحات حقلي المنفذ والنطاق في نموذج البث إرشاداتها الآن كنص عادي."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כשהצ׳אט מציג שגיאה עם כפתור שפותח את דף החיוב או דף הסטטוס של ספק, הכפתור מציג עכשיו את אותו חץ שמוצג בקישורים אחרים שנפתחים מחוץ לאפליקציה.\n\nב-Mac, תיאורי הכלים של שדות הפורט והדומיין בטופס השידור מציגים עכשיו את ההנחיות שלהם כטקסט רגיל."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
