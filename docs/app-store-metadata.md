@@ -368,13 +368,20 @@ KozBon מאתר ומסביר את השירותים שמכשירים מפרסמי
 
 ## What's New in This Version (4.12.1)
 
-Use the same text on every platform. It recaps all of version 4, so platforms that skipped a release are covered too. Paste each language's block as is; the bullets are plain text.
+Use the same text on every platform. The first list covers everything since 4.9, and the second recaps all of version 4, so platforms that skipped a release are covered too. Paste each language's block as is; the bullets are plain text.
 
 **English (U.S.):**
 
 ```text
-New in 4.12.1
-When Chat shows an error with a button that opens a provider's billing or status page, the button now shows the same arrow as other links that open outside the app. On Mac, the tooltips for the port and domain fields on the Broadcast form now show their hints as plain text.
+New since 4.9
+• Siri and Shortcuts can find a kind of device, check whether one is online, open a service in KozBon, explain a service type, and start or stop broadcasting, all in your language. Settings suggests phrases to try and ideas for automations.
+• Insights is now Learn more. It stays in reach in the navigation bar as you scroll, and on a nearby service it also explains the device behind it and what its TXT records say.
+• Chat has a Stop button for ending a reply early, and each message you send scrolls into view.
+• When you're offline, the cloud AI assistants pause and pick up again once you're back. Apple Intelligence and scanning keep working without the internet.
+• Ready for iPhone Duo, with the sidebar and details side by side on the inner display.
+• KozBon is now open source under the MIT License, with a link to its GitHub repository in Settings.
+• Stronger protection with Apple's Enhanced Security and Memory Tagging.
+• Fixes: Shortcuts that point at a specific service find it after KozBon restarts, stopping a broadcast no longer gets stuck, and links that open outside the app share one arrow that points the right way in Arabic and Hebrew.
 
 Everything new in version 4
 • Chat: ask an AI assistant about the services on your network. It runs a fresh scan when you ask what's out there.
@@ -393,8 +400,15 @@ Everything new in version 4
 **Spanish (Spain):**
 
 ```text
-Novedades de la 4.12.1
-Cuando el Chat muestra un error con un botón que abre la página de facturación o de estado de un proveedor, ese botón ahora muestra la misma flecha que los demás enlaces que se abren fuera de la app. En el Mac, las descripciones emergentes de los campos de puerto y dominio del formulario de difusión ahora muestran sus indicaciones como texto sin formato.
+Novedades desde la 4.9
+• Siri y Atajos pueden encontrar un tipo de dispositivo, comprobar si está conectado, abrir un servicio en KozBon, explicar un tipo de servicio e iniciar o detener una emisión, todo en tu idioma. Ajustes sugiere frases para probar e ideas para automatizaciones.
+• Información ahora se llama Más información. Se mantiene a mano en la barra de navegación al desplazarte y, en un servicio cercano, también explica el dispositivo que lo ofrece y lo que dicen sus registros TXT.
+• El Chat tiene un botón Detener para cortar una respuesta antes de tiempo, y cada mensaje que envías se desplaza hasta quedar a la vista.
+• Sin conexión, los asistentes de IA en la nube se pausan y se reanudan cuando vuelves a estar conectado. Apple Intelligence y el escaneo siguen funcionando sin internet.
+• Listo para el iPhone Duo, con la barra lateral y los detalles uno al lado del otro en la pantalla interior.
+• KozBon ahora es de código abierto con licencia MIT, con un enlace a su repositorio de GitHub en Ajustes.
+• Más protección con la seguridad mejorada (Enhanced Security) y el etiquetado de memoria (Memory Tagging) de Apple.
+• Correcciones: los atajos que apuntan a un servicio concreto vuelven a encontrarlo después de reiniciar KozBon, dejar de difundir un servicio ya no se queda bloqueado y los enlaces que se abren fuera de la app comparten una flecha que apunta en la dirección correcta en árabe y hebreo.
 
 Todo lo nuevo de la versión 4
 • Chat: pregunta a un asistente de IA por los servicios de tu red. Hace un escaneo nuevo cuando preguntas qué hay a tu alrededor.
@@ -413,8 +427,15 @@ Todo lo nuevo de la versión 4
 **French:**
 
 ```text
-Nouveautés de la 4.12.1
-Lorsque le Chat affiche une erreur avec un bouton qui ouvre la page de facturation ou d'état d'un fournisseur, ce bouton affiche désormais la même flèche que les autres liens qui s'ouvrent hors de l'app. Sur Mac, les infobulles des champs Port et Domaine du formulaire de diffusion affichent désormais leurs indications en texte brut.
+Nouveautés depuis la 4.9
+• Siri et Raccourcis peuvent trouver un type d'appareil, vérifier s'il est en ligne, ouvrir un service dans KozBon, expliquer un type de service et lancer ou arrêter une diffusion, le tout dans votre langue. Réglages suggère des phrases à essayer et des idées d'automatisations.
+• Aperçus s'appelle désormais En savoir plus. Le bouton reste à portée de main dans la barre de navigation quand vous faites défiler et, pour un service à proximité, décrit aussi l'appareil qui le propose et ce qu'indiquent ses enregistrements TXT.
+• Le Chat dispose d'un bouton Arrêter pour interrompre une réponse, et chaque message envoyé défile jusqu'à être visible.
+• Hors ligne, les assistants IA cloud se mettent en pause et reprennent dès que vous êtes reconnecté. Apple Intelligence et le scan continuent de fonctionner sans Internet.
+• Prêt pour l'iPhone Duo, avec la barre latérale et les détails côte à côte sur l'écran intérieur.
+• KozBon est désormais open source sous licence MIT, avec un lien vers son dépôt GitHub dans Réglages.
+• Une protection renforcée grâce à la sécurité améliorée (Enhanced Security) et au marquage mémoire (Memory Tagging) d'Apple.
+• Corrections : les raccourcis qui ciblent un service précis le retrouvent après le redémarrage de KozBon, l'arrêt d'une diffusion ne reste plus bloqué, et les liens qui s'ouvrent hors de l'app partagent une même flèche, orientée dans le bon sens en arabe et en hébreu.
 
 Toutes les nouveautés de la version 4
 • Chat : interrogez un assistant IA sur les services de votre réseau. Il lance un nouveau scan quand vous demandez ce qui vous entoure.
@@ -433,8 +454,15 @@ Toutes les nouveautés de la version 4
 **German:**
 
 ```text
-Neu in 4.12.1
-Wenn der Chat einen Fehler mit einer Taste anzeigt, die die Abrechnungs- oder Statusseite eines Anbieters öffnet, zeigt diese Taste jetzt denselben Pfeil wie andere Links, die außerhalb der App geöffnet werden. Auf dem Mac zeigen die Tooltips der Felder für Port und Domain im Übertragungsformular ihre Hinweise jetzt als reinen Text.
+Neu seit 4.9
+• Siri und Kurzbefehle können eine Geräteart finden, prüfen, ob ein Gerät online ist, einen Dienst in KozBon öffnen, einen Diensttyp erklären und eine Übertragung starten oder beenden, alles in deiner Sprache. Die Einstellungen schlagen Sätze zum Ausprobieren und Ideen für Automationen vor.
+• „Einblicke“ heißt jetzt „Mehr erfahren“. Die Schaltfläche bleibt beim Scrollen in der Navigationsleiste erreichbar und beschreibt bei einem Dienst in der Nähe auch das Gerät dahinter und was seine TXT-Einträge aussagen.
+• Der Chat hat eine Stopp-Taste, mit der du eine Antwort vorzeitig abbrichst, und jede gesendete Nachricht wird ins Bild gescrollt.
+• Ohne Internetverbindung pausieren die Cloud-KI-Assistenten und machen weiter, sobald du wieder online bist. Apple Intelligence und das Scannen funktionieren auch ohne Internet.
+• Bereit für das iPhone Duo, mit Seitenleiste und Details nebeneinander auf dem inneren Display.
+• KozBon ist jetzt Open Source unter der MIT-Lizenz, mit einem Link zum GitHub-Repository in den Einstellungen.
+• Mehr Schutz durch Apples Enhanced Security und Memory Tagging.
+• Fehlerbehebungen: Kurzbefehle, die auf einen bestimmten Dienst zeigen, finden ihn nach einem Neustart von KozBon wieder, das Beenden einer Übertragung bleibt nicht mehr hängen, und Links, die außerhalb der App geöffnet werden, haben denselben Pfeil, der auf Arabisch und Hebräisch in die richtige Richtung zeigt.
 
 Alles Neue in Version 4
 • Chat: Frag einen KI-Assistenten nach den Diensten in deinem Netzwerk. Er startet einen neuen Scan, wenn du wissen willst, was es in der Nähe gibt.
@@ -453,8 +481,15 @@ Alles Neue in Version 4
 **Japanese:**
 
 ```text
-4.12.1の新機能
-チャットに表示されるエラーで、プロバイダの請求ページやステータスページを開くボタンに、アプリの外で開くほかのリンクと同じ矢印が表示されるようになりました。Macでは、ブロードキャストのフォームにあるポートとドメインのフィールドのツールチップが、ヒントをプレーンテキストで表示するようになりました。
+4.9以降の新機能
+• Siriとショートカットで、デバイスの種類ごとの検索、デバイスがオンラインかどうかの確認、KozBonでのサービスの表示、サービスタイプの説明、ブロードキャストの開始と停止が、すべてお使いの言語でできるようになりました。設定では、試せるフレーズやオートメーションのアイデアを紹介しています。
+• 「インサイト」は「詳しく見る」になりました。スクロールしてもナビゲーションバーに表示されたままで、近くのサービスでは、そのサービスを提供しているデバイスやTXTレコードの内容も説明します。
+• チャットに「停止」ボタンが加わり、返答を途中で止められます。送信したメッセージは画面内にスクロールして表示されます。
+• オフラインのときは、クラウドのAIアシスタントが一時停止し、オンラインに戻ると再開します。Apple Intelligenceとスキャンはインターネットなしでも使えます。
+• iPhone Duoに対応し、内側のディスプレイではサイドバーと詳細が横に並びます。
+• KozBonはMITライセンスのオープンソースになり、設定からGitHubリポジトリにアクセスできます。
+• AppleのEnhanced SecurityとMemory Taggingで保護を強化しました。
+• 修正：特定のサービスを指定したショートカットがKozBonの再起動後も同じサービスを見つけられるようになり、ブロードキャストの停止で処理が止まらなくなりました。アプリの外で開くリンクは同じ矢印にそろい、アラビア語とヘブライ語では正しい向きで表示されます。
 
 バージョン4の新機能まとめ
 • チャット：ネットワーク上のサービスについてAIアシスタントに質問できます。周りに何があるかを尋ねると、新たにスキャンを実行します。
@@ -473,8 +508,15 @@ Alles Neue in Version 4
 **Chinese (Simplified):**
 
 ```text
-4.12.1 新功能
-“聊天”显示错误时，用于打开服务提供方账单或状态页面的按钮现在会显示与其他在 App 外打开的链接相同的箭头。在 Mac 上，广播表单中端口和域字段的工具提示现在以纯文本显示提示内容。
+自 4.9 以来的新功能
+• Siri 和快捷指令可以查找某类设备、检查设备是否在线、在 KozBon 中打开服务、解释服务类型，以及开始或停止广播，全部支持你的语言。“设置”中提供可以尝试的说法和自动化的点子。
+• “洞察”现已更名为“了解更多”。滚动时它会留在导航栏中，方便随时使用；对于附近的服务，它还会介绍提供该服务的设备以及其 TXT 记录所表达的信息。
+• “聊天”新增“停止”按钮，可以提前结束回复；你发送的每条消息都会滚动到可见位置。
+• 离线时，云端 AI 助手会暂停，并在恢复联网后继续。Apple Intelligence 和扫描在没有互联网时也能正常使用。
+• 已适配 iPhone Duo，在内屏上侧边栏和详情会并排显示。
+• KozBon 现已基于 MIT 许可证开源，可在“设置”中找到其 GitHub 仓库的链接。
+• 借助 Apple 的增强安全（Enhanced Security）和内存标记（Memory Tagging）提升防护。
+• 修复：指向特定服务的快捷指令在 KozBon 重新启动后也能再次找到该服务，停止广播时不会再卡住，在 App 外打开的链接使用同一个箭头，并在阿拉伯语和希伯来语中指向正确的方向。
 
 版本 4 全部新功能
 • 聊天：向 AI 助手询问你网络中的服务。当你问周围有什么时，它会重新扫描一次。
@@ -493,8 +535,15 @@ Alles Neue in Version 4
 **Arabic:**
 
 ```text
-الجديد في 4.12.1
-عندما تعرض الدردشة خطأً مع زر يفتح صفحة الفوترة أو صفحة الحالة لدى المزوّد، يعرض هذا الزر الآن السهم نفسه الذي تعرضه الروابط الأخرى التي تُفتح خارج التطبيق. على Mac، تعرض تلميحات حقلي المنفذ والنطاق في نموذج البث إرشاداتها الآن كنص عادي.
+الجديد منذ 4.9
+• يمكن لـ Siri والاختصارات العثور على نوع من الأجهزة، والتحقق مما إذا كان جهاز متصلًا، وفتح خدمة في KozBon، وشرح نوع خدمة، وبدء البث أو إيقافه، وكل ذلك بلغتك. وتقترح الإعدادات عبارات لتجربتها وأفكارًا للأتمتة.
+• أصبح اسم «رؤى» الآن «معرفة المزيد». يبقى الزر في متناولك في شريط التنقل أثناء التمرير، ويشرح عند اختيار خدمة قريبة الجهاز الذي يقدّمها وما تقوله سجلات TXT الخاصة به.
+• أصبح في الدردشة زر «إيقاف» لإنهاء الرد مبكرًا، وتظهر كل رسالة ترسلها في مجال الرؤية.
+• عند عدم الاتصال بالإنترنت، تتوقف مساعدات الذكاء الاصطناعي السحابية مؤقتًا ثم تستأنف عملها بمجرد عودة الاتصال. ويستمر Apple Intelligence والفحص في العمل دون إنترنت.
+• جاهز لـ iPhone Duo، مع عرض الشريط الجانبي والتفاصيل جنبًا إلى جنب على الشاشة الداخلية.
+• أصبح KozBon مفتوح المصدر بموجب ترخيص MIT، مع رابط إلى مستودعه على GitHub في الإعدادات.
+• حماية أقوى مع الأمان المعزّز (Enhanced Security) ووسم الذاكرة (Memory Tagging) من Apple.
+• إصلاحات: تعثر الاختصارات التي تشير إلى خدمة معيّنة عليها مجددًا بعد إعادة تشغيل KozBon، ولم يعد إيقاف البث يتعثّر، وتستخدم الروابط التي تُفتح خارج التطبيق السهم نفسه الذي يشير إلى الاتجاه الصحيح في العربية والعبرية.
 
 كل جديد الإصدار 4
 • المحادثة: اسأل مساعد ذكاء اصطناعي عن الخدمات على شبكتك. يُجري فحصًا جديدًا عندما تسأل عمّا حولك.
@@ -513,8 +562,15 @@ Alles Neue in Version 4
 **Hebrew:**
 
 ```text
-חדש ב-4.12.1
-כשהצ׳אט מציג שגיאה עם כפתור שפותח את דף החיוב או דף הסטטוס של ספק, הכפתור מציג עכשיו את אותו חץ שמוצג בקישורים אחרים שנפתחים מחוץ לאפליקציה. ב-Mac, תיאורי הכלים של שדות הפורט והדומיין בטופס השידור מציגים עכשיו את ההנחיות שלהם כטקסט רגיל.
+חדש מאז 4.9
+• Siri וקיצורים יכולים למצוא סוג מסוים של מכשיר, לבדוק אם מכשיר מחובר, לפתוח שירות ב-KozBon, להסביר סוג שירות ולהתחיל או להפסיק שידור, והכול בשפה שלכם. ההגדרות מציעות משפטים לנסות ורעיונות לאוטומציות.
+• ״תובנות״ נקרא עכשיו ״מידע נוסף״. הכפתור נשאר בהישג יד בסרגל הניווט בזמן הגלילה, ובשירות בקרבת מקום הוא מתאר גם את המכשיר שמציע אותו ומה אומרות רשומות ה-TXT שלו.
+• בצ'אט יש כפתור ״עצור״ כדי לעצור תשובה לפני שהיא מסתיימת, וכל הודעה שאתם שולחים נגללת לתצוגה.
+• כשאין חיבור לאינטרנט, עוזרי הבינה המלאכותית בענן מושהים וממשיכים כשהחיבור חוזר. Apple Intelligence והסריקה ממשיכים לעבוד גם בלי אינטרנט.
+• מוכנה ל-iPhone Duo, עם סרגל הצד והפרטים זה לצד זה במסך הפנימי.
+• KozBon היא עכשיו קוד פתוח ברישיון MIT, עם קישור למאגר ה-GitHub שלה בהגדרות.
+• הגנה חזקה יותר עם Enhanced Security ו-Memory Tagging של Apple.
+• תיקונים: קיצורים שמצביעים על שירות מסוים מוצאים אותו שוב אחרי ש-KozBon מופעלת מחדש, הפסקת שידור כבר לא נתקעת, וקישורים שנפתחים מחוץ לאפליקציה מציגים אותו חץ, שמצביע לכיוון הנכון בערבית ובעברית.
 
 כל החידושים בגרסה 4
 • צ'אט: שאלו עוזר בינה מלאכותית על השירותים ברשת שלכם. הוא מריץ סריקה חדשה כשאתם שואלים מה יש בסביבה.
