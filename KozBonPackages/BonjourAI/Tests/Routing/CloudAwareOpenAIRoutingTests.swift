@@ -54,7 +54,7 @@ struct CloudAwareOpenAIRoutingTests {
         preferencesStore.aiBackend = .openai
         preferencesStore.setAICloudModelIdentifier("gpt-5.4-nano", for: .openai)
         // A Claude choice must not leak into the OpenAI session.
-        preferencesStore.setAICloudModelIdentifier("claude-opus-4-1", for: .anthropic)
+        preferencesStore.setAICloudModelIdentifier("claude-opus-5-6", for: .anthropic)
 
         let factory = makeChatFactory(
             preferencesStore: preferencesStore,

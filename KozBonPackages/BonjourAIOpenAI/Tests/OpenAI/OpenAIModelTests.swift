@@ -29,7 +29,7 @@ struct OpenAIModelTests {
         #expect(OpenAIModel.resolved(rawValue: nil) == .default)
         #expect(OpenAIModel.resolved(rawValue: "") == .default)
         #expect(OpenAIModel.resolved(rawValue: "gpt-99") == .default)
-        #expect(OpenAIModel.resolved(rawValue: "gpt-5.4-nano") == .nano)
+        #expect(OpenAIModel.resolved(rawValue: "gpt-6-luna") == .nano)
     }
 
     @Test("Every case has a distinct display name and description")
@@ -53,6 +53,8 @@ struct OpenAIModelTests {
         arguments: [
             ("gpt-5.4-mini", "GPT-5.4 Mini"),
             ("gpt-6-astra", "GPT-6 Astra"),
+            ("gpt-6.3-astra", "GPT-6.3 Astra"),
+            ("gpt-6.2-sol", "GPT-6.2 Sol"),
             ("gpt-4.1", "GPT-4.1"),
             ("o4-mini", "o4-mini"),
             ("gpt", "gpt")

@@ -75,4 +75,26 @@ struct PreferencesStoreAnthropicModelTests {
         #expect(store.aiCloudModelIdentifier == "claude-opus-5")
         #expect(store.aiCloudModelIdentifier != AnthropicModel.default.rawValue)
     }
+
+    // MARK: - Retired Models
+
+    @Test(
+        "A retired Claude identifier reads back as the default",
+        arguments: ["claude-sonnet-4-5", "claude-opus-4-1", "claude-sonnet-4-5-20250929"]
+    )
+    func retiredIdentifierFallsBackToDefault(identifier: String) throws {
+        // Sonnet 4.5 was the stored default until this release;
+        // left alone, every request from those users 404s.
+        let store = try makeStore()
+        store.aiCloudModelRawValue = identifier
+        #expect(store.aiCloudModelIdentifier == AnthropicModel.default.rawValue)
+    }
+
+    @Test("No built-in model is listed as retired")
+    func builtInModelsAreNotRetired() {
+        let retired = AICloudProvider.anthropic.retiredModelIdentifiers
+        for model in AnthropicModel.allCases {
+            #expect(!retired.contains(model.rawValue))
+        }
+    }
 }

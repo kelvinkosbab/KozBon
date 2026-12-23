@@ -24,10 +24,11 @@ public extension PreferencesStore {
     /// with the app, which is the bug that made the picker feel
     /// frozen in time.
     ///
-    /// The only normalization applied is emptiness: a blank or
-    /// whitespace-only stored value falls back to
-    /// ``AICloudProvider/defaultModelIdentifier``. Deciding that a
-    /// *non-empty* identifier is invalid requires the authoritative
+    /// Two normalizations are applied: a blank or whitespace-only
+    /// stored value, and an identifier listed in
+    /// ``AICloudProvider/retiredModelIdentifiers``, both fall back to
+    /// ``AICloudProvider/defaultModelIdentifier``. Deciding that any
+    /// *other* identifier is invalid requires the authoritative
     /// catalog, so that judgement lives in each provider's catalog
     /// type — which only reassigns when it has a live list proving
     /// the model is gone.
@@ -38,7 +39,10 @@ public extension PreferencesStore {
     func aiCloudModelIdentifier(for provider: AICloudProvider) -> String {
         let stored = rawModelValue(for: provider)
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return stored.isEmpty ? provider.defaultModelIdentifier : stored
+        guard !stored.isEmpty, !provider.retiredModelIdentifiers.contains(stored) else {
+            return provider.defaultModelIdentifier
+        }
+        return stored
     }
 
     /// Records the user's model choice for `provider`.

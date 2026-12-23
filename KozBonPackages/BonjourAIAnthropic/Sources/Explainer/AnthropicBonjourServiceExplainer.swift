@@ -99,9 +99,12 @@ public final class AnthropicBonjourServiceExplainer: BonjourServiceExplainerProt
 
     /// Per-explanation token cap. Lower than the chat surface's
     /// cap because Insights answers are by nature shorter — one
-    /// service, two or three paragraphs at most. Larger
-    /// responses are usually a model glitch.
-    static let maximumResponseTokensPerExplanation = 768
+    /// service, two or three paragraphs at most. Claude 5 models
+    /// think before answering and that thinking counts against
+    /// this cap, so it leaves room for both; at the old 768 a
+    /// 5.x model could spend the whole budget thinking and return
+    /// an empty explanation.
+    static let maximumResponseTokensPerExplanation = 2048
 
     // MARK: - Explain (Service)
 
@@ -166,7 +169,8 @@ public final class AnthropicBonjourServiceExplainer: BonjourServiceExplainerProt
             maxTokens: Self.maximumResponseTokensPerExplanation,
             stream: true,
             system: [systemBlock],
-            messages: [AnthropicMessage(role: .user, content: prompt)]
+            messages: [AnthropicMessage(role: .user, content: prompt)],
+            outputConfig: .forModel(selectedModel)
         )
 
         do {

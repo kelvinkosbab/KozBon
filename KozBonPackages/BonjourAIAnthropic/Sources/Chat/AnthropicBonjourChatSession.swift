@@ -215,7 +215,8 @@ public final class AnthropicBonjourChatSession: BonjourChatSessionProtocol {
             maxTokens: Self.maximumResponseTokensPerTurn,
             stream: true,
             system: [systemBlock],
-            messages: conversationHistory
+            messages: conversationHistory,
+            outputConfig: .forModel(selectedModel)
         )
 
         await drainStream(request: request, apiKey: apiKey, assistantId: assistantId)

@@ -35,24 +35,24 @@ struct PreferencesStoreGeminiModelTests {
     func slotsAreIndependent() throws {
         let store = try makeStore()
 
-        store.setAICloudModelIdentifier("claude-opus-4-1", for: .anthropic)
-        store.setAICloudModelIdentifier("gemini-2.5-pro", for: .gemini)
+        store.setAICloudModelIdentifier("claude-opus-5-6", for: .anthropic)
+        store.setAICloudModelIdentifier("gemini-4-argon", for: .gemini)
 
-        #expect(store.aiCloudModelIdentifier(for: .anthropic) == "claude-opus-4-1")
-        #expect(store.aiCloudModelIdentifier(for: .gemini) == "gemini-2.5-pro")
+        #expect(store.aiCloudModelIdentifier(for: .anthropic) == "claude-opus-5-6")
+        #expect(store.aiCloudModelIdentifier(for: .gemini) == "gemini-4-argon")
     }
 
     @Test("Switching backends and back preserves both choices")
     func switchingBackAndForthPreservesChoices() throws {
         let store = try makeStore()
-        store.setAICloudModelIdentifier("claude-opus-4-1", for: .anthropic)
+        store.setAICloudModelIdentifier("claude-opus-5-6", for: .anthropic)
         store.setAICloudModelIdentifier("gemini-2.5-flash-lite", for: .gemini)
 
         store.aiBackend = .gemini
         #expect(store.aiCloudModelIdentifier == "gemini-2.5-flash-lite")
 
         store.aiBackend = .anthropic
-        #expect(store.aiCloudModelIdentifier == "claude-opus-4-1")
+        #expect(store.aiCloudModelIdentifier == "claude-opus-5-6")
     }
 
     // MARK: - Defaults
@@ -96,9 +96,9 @@ struct PreferencesStoreGeminiModelTests {
     func derivedWriteTargetsActiveProvider() throws {
         let store = try makeStore()
         store.aiBackend = .gemini
-        store.aiCloudModelIdentifier = "gemini-2.5-pro"
+        store.aiCloudModelIdentifier = "gemini-4-argon"
 
-        #expect(store.aiCloudModelIdentifier(for: .gemini) == "gemini-2.5-pro")
+        #expect(store.aiCloudModelIdentifier(for: .gemini) == "gemini-4-argon")
         // ...and left the other provider alone.
         #expect(
             store.aiCloudModelIdentifier(for: .anthropic)

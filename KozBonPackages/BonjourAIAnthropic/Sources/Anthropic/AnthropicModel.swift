@@ -10,42 +10,42 @@ import BonjourAICore
 
 // MARK: - AnthropicModel
 
-/// The Claude models KozBon's Settings UI lets the user choose
-/// between.
+/// The Claude models compiled into the binary as an offline floor.
+///
+/// The Settings picker is driven by the live catalog
+/// (``AnthropicModelCatalog``); this enum is what the picker falls
+/// back to when the catalog can't be fetched, and it supplies the
+/// default selection.
 ///
 /// Stored in user preferences via ``rawValue`` (a stable API
 /// identifier), surfaced to users via ``displayName`` and
 /// ``shortDescription`` (both localizable in the UI layer; the
 /// strings here are English fallbacks for log output and tests).
 ///
-/// The enum is intentionally small — three named tiers covering
-/// the common quality-vs-latency trade-off — rather than a
-/// free-form string. When Anthropic publishes a new generation,
-/// the cases are updated and any persisted preference that
-/// references a retired identifier falls back to ``defaultModel``.
+/// Three named tiers cover the quality-vs-latency trade-off. When
+/// Anthropic retires a model, update the case here and add the
+/// retired identifier to
+/// ``AICloudProvider/retiredModelIdentifiers`` so stored
+/// preferences that still name it move to the default.
 public enum AnthropicModel: String, Sendable, CaseIterable, Codable, Identifiable {
 
     /// The most capable Claude model. Slowest first-token latency
     /// and highest per-token cost; appropriate for users who care
     /// more about answer quality than response speed.
     ///
-    /// The raw value tracks Anthropic's current top Opus alias.
-    /// Sonnet and Haiku ship with `4-5` aliases as of late 2025;
-    /// Opus's latest is `4-1` (Opus 4.1 from August 2025) — a
-    /// previous version of this enum used `claude-opus-4-5`,
-    /// which Anthropic's `/v1/messages` endpoint rejects with a
-    /// 400 because that alias was never published.
-    case opus = "claude-opus-4-1"
+    /// Opus 5.6 requires 30-day data retention; an organization on
+    /// zero data retention gets a 400 and should pick Opus 5.5
+    /// from the live catalog instead.
+    case opus = "claude-opus-5-6"
 
     /// The balanced default. Strong reasoning, lower cost per
     /// token than Opus, faster first-token latency. The model the
     /// Settings UI picks for users who haven't explicitly chosen.
-    case sonnet = "claude-sonnet-4-5"
+    case sonnet = "claude-sonnet-5-6"
 
-    /// The fastest, cheapest tier. Lower reasoning depth but
-    /// great for short, structured answers (per-service Insights,
-    /// the long-press explainer).
-    case haiku = "claude-haiku-4-5"
+    /// The fastest, cheapest tier. Great for short, structured
+    /// answers (per-service Insights, the long-press explainer).
+    case haiku = "claude-haiku-5-5"
 
     // MARK: - Identifiable
 
@@ -58,16 +58,13 @@ public enum AnthropicModel: String, Sendable, CaseIterable, Codable, Identifiabl
     /// `sonnet` is the right default for KozBon's mix of "explain
     /// this service in two sentences" (short, easy) and "what
     /// devices are on my network?" (multi-turn reasoning).
+    ///
+    /// Must agree with ``AICloudProvider/defaultModelIdentifier``
+    /// for `.anthropic`; `AnthropicModelTests` enforces that.
     public static let `default`: AnthropicModel = .sonnet
 
     /// Returns the model matching the given identifier, or
     /// ``default`` when the identifier doesn't match a known case.
-    ///
-    /// Used by preference deserialization to gracefully handle
-    /// retired model identifiers. A user who persisted
-    /// `claude-opus-4-1` (hypothetical retirement) reads back as
-    /// the current default rather than a `nil` that the UI would
-    /// have to special-case.
     public static func resolved(rawValue: String?) -> AnthropicModel {
         guard let rawValue, let model = AnthropicModel(rawValue: rawValue) else {
             return .default
@@ -77,25 +74,18 @@ public enum AnthropicModel: String, Sendable, CaseIterable, Codable, Identifiabl
 
     // MARK: - Version
 
-    /// Marketing version of the model (e.g. `"4.5"`).
+    /// Marketing version of the model (e.g. `"5.6"`).
     ///
     /// Separate from ``rawValue`` (which carries the dash-cased
-    /// API identifier `claude-sonnet-4-5`) so the UI can surface
+    /// API identifier `claude-sonnet-5-6`) so the UI can surface
     /// a human-readable version next to the model name without
-    /// parsing the API identifier — and so the source of truth
-    /// for "which Claude generation does KozBon currently
-    /// support" lives in exactly one place. Bumping a version is
-    /// a one-line edit here plus the matching ``rawValue``
-    /// change.
-    ///
-    /// Opus lags Sonnet / Haiku by one minor revision because
-    /// Anthropic's release cadence ships each tier on its own
-    /// schedule — Sonnet and Haiku are at 4.5 (late 2025) while
-    /// Opus's most-recent published alias is 4.1 (August 2025).
+    /// parsing the API identifier. Bumping a version is a one-line
+    /// edit here plus the matching ``rawValue`` change and the
+    /// `settings_ai_cloud_model_*` catalog entries.
     public var version: String {
         switch self {
-        case .opus:               return "4.1"
-        case .sonnet, .haiku:     return "4.5"
+        case .opus, .sonnet: return "5.6"
+        case .haiku:         return "5.5"
         }
     }
 

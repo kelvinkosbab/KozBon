@@ -263,7 +263,7 @@ struct PreferencesStoreTests {
     @Test("Fresh store reports `aiCloudModelRawValue` as the Sonnet default")
     func defaultAICloudModelIsSonnet() throws {
         let store = try makeStore()
-        #expect(store.aiCloudModelRawValue == "claude-sonnet-4-5")
+        #expect(store.aiCloudModelRawValue == "claude-sonnet-5-6")
     }
 
     @Test("`aiBackendRawValue` survives across new store instances on the same container")
@@ -297,6 +297,6 @@ struct PreferencesStoreTests {
         store.resetToDefaults()
 
         #expect(store.aiBackendRawValue == "apple")
-        #expect(store.aiCloudModelRawValue == "claude-sonnet-4-5")
+        #expect(store.aiCloudModelRawValue == "claude-sonnet-5-6")
     }
 }

@@ -35,16 +35,16 @@ struct PreferencesStoreOpenAIModelTests {
     @Test("Switching between all three cloud backends preserves each choice")
     func slotsAreIndependent() throws {
         let store = try makeStore()
-        store.setAICloudModelIdentifier("claude-opus-4-1", for: .anthropic)
-        store.setAICloudModelIdentifier("gemini-2.5-pro", for: .gemini)
+        store.setAICloudModelIdentifier("claude-opus-5-6", for: .anthropic)
+        store.setAICloudModelIdentifier("gemini-4-argon", for: .gemini)
         store.setAICloudModelIdentifier("gpt-6-astra", for: .openai)
 
         store.aiBackend = .openai
         #expect(store.aiCloudModelIdentifier == "gpt-6-astra")
         store.aiBackend = .gemini
-        #expect(store.aiCloudModelIdentifier == "gemini-2.5-pro")
+        #expect(store.aiCloudModelIdentifier == "gemini-4-argon")
         store.aiBackend = .anthropic
-        #expect(store.aiCloudModelIdentifier == "claude-opus-4-1")
+        #expect(store.aiCloudModelIdentifier == "claude-opus-5-6")
     }
 
     @Test("A blank slot falls back to the OpenAI default")

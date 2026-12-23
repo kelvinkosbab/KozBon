@@ -23196,49 +23196,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Haiku 4.5"
+            "value": "Claude Haiku 5.5"
           }
         }
       }
@@ -23249,49 +23249,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fastest, lowest cost. 200K context window. Best for quick service explanations."
+            "value": "Fastest, lowest cost. 1M context window. Best for quick service explanations."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El más rápido y económico. Ventana de contexto de 200K. Ideal para explicaciones rápidas de servicios."
+            "value": "El más rápido y económico. Ventana de contexto de 1 M. Ideal para explicaciones rápidas de servicios."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le plus rapide et le moins cher. Fenêtre contextuelle de 200K. Idéal pour des explications rapides de services."
+            "value": "Le plus rapide et le moins cher. Fenêtre contextuelle d’1 M. Idéal pour des explications rapides de services."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Am schnellsten und günstigsten. 200K-Kontextfenster. Ideal für schnelle Diensterklärungen."
+            "value": "Am schnellsten und günstigsten. 1-Mio.-Kontextfenster. Ideal für schnelle Diensterklärungen."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最速・最安。200K のコンテキストウィンドウ。サービスの簡潔な説明に最適。"
+            "value": "最速・最安。100万トークンのコンテキストウィンドウ。サービスの簡潔な説明に最適。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "速度最快、成本最低。200K 上下文窗口。最适合快速服务说明。"
+            "value": "速度最快、成本最低。100 万上下文窗口。最适合快速服务说明。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأسرع والأقل تكلفة. نافذة سياق بحجم 200 ألف. الأنسب للشروحات السريعة للخدمات."
+            "value": "الأسرع والأقل تكلفة. نافذة سياق بمليون رمز. الأنسب للشروحات السريعة للخدمات."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "המהיר ביותר ובעלות הנמוכה ביותר. חלון הקשר של 200K. הטוב ביותר להסברים מהירים על שירותים."
+            "value": "המהיר ביותר ובעלות הנמוכה ביותר. חלון הקשר של מיליון טוקנים. הטוב ביותר להסברים מהירים על שירותים."
           }
         }
       }
@@ -23461,49 +23461,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Opus 4.1"
+            "value": "Claude Opus 5.6"
           }
         }
       }
@@ -23514,49 +23514,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Most capable. 200K context window. Best for deep reasoning about complex networks."
+            "value": "Most capable. 1M context window. Best for deep reasoning about complex networks."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El más capaz. Ventana de contexto de 200K. Ideal para razonamientos profundos sobre redes complejas."
+            "value": "El más capaz. Ventana de contexto de 1 M. Ideal para razonamientos profundos sobre redes complejas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le plus performant. Fenêtre contextuelle de 200K. Idéal pour un raisonnement approfondi sur des réseaux complexes."
+            "value": "Le plus performant. Fenêtre contextuelle d’1 M. Idéal pour un raisonnement approfondi sur des réseaux complexes."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Am leistungsfähigsten. 200K-Kontextfenster. Ideal für tiefgehende Analysen komplexer Netzwerke."
+            "value": "Am leistungsfähigsten. 1-Mio.-Kontextfenster. Ideal für tiefgehende Analysen komplexer Netzwerke."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最も高性能。200K のコンテキストウィンドウ。複雑なネットワークの詳細な推論に最適。"
+            "value": "最も高性能。100万トークンのコンテキストウィンドウ。複雑なネットワークの詳細な推論に最適。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "能力最强。200K 上下文窗口。最适合对复杂网络进行深入推理。"
+            "value": "能力最强。100 万上下文窗口。最适合对复杂网络进行深入推理。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الأكثر قدرة. نافذة سياق بحجم 200 ألف. الأنسب للتفكير العميق في الشبكات المعقدة."
+            "value": "الأكثر قدرة. نافذة سياق بمليون رمز. الأنسب للتفكير العميق في الشبكات المعقدة."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "החזק ביותר. חלון הקשר של 200K. הטוב ביותר לניתוח עמוק של רשתות מורכבות."
+            "value": "החזק ביותר. חלון הקשר של מיליון טוקנים. הטוב ביותר לניתוח עמוק של רשתות מורכבות."
           }
         }
       }
@@ -23726,49 +23726,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Sonnet 4.5"
+            "value": "Claude Sonnet 5.6"
           }
         }
       }
@@ -23779,49 +23779,49 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Balanced. 200K context window. Recommended for most questions about your network."
+            "value": "Balanced. 1M context window. Recommended for most questions about your network."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Equilibrado. Ventana de contexto de 200K. Recomendado para la mayoría de preguntas sobre tu red."
+            "value": "Equilibrado. Ventana de contexto de 1 M. Recomendado para la mayoría de preguntas sobre tu red."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Équilibré. Fenêtre contextuelle de 200K. Recommandé pour la plupart des questions sur votre réseau."
+            "value": "Équilibré. Fenêtre contextuelle d’1 M. Recommandé pour la plupart des questions sur votre réseau."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ausgewogen. 200K-Kontextfenster. Empfohlen für die meisten Fragen zu Ihrem Netzwerk."
+            "value": "Ausgewogen. 1-Mio.-Kontextfenster. Empfohlen für die meisten Fragen zu Ihrem Netzwerk."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "バランス型。200K のコンテキストウィンドウ。ネットワークに関するほとんどの質問に推奨。"
+            "value": "バランス型。100万トークンのコンテキストウィンドウ。ネットワークに関するほとんどの質問に推奨。"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "均衡。200K 上下文窗口。推荐用于您网络的大多数问题。"
+            "value": "均衡。100 万上下文窗口。推荐用于您网络的大多数问题。"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "متوازن. نافذة سياق بحجم 200 ألف. موصى به لمعظم الأسئلة حول شبكتك."
+            "value": "متوازن. نافذة سياق بمليون رمز. موصى به لمعظم الأسئلة حول شبكتك."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מאוזן. חלון הקשר של 200K. מומלץ לרוב השאלות על הרשת שלך."
+            "value": "מאוזן. חלון הקשר של מיליון טוקנים. מומלץ לרוב השאלות על הרשת שלך."
           }
         }
       }

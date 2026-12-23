@@ -252,41 +252,57 @@ public final class AnthropicClient: AnthropicClientProtocol {
         case 500...599:
             return .serverError(provider: .anthropic, message: message)
         case 400...499:
-            // Carve out the "credit balance is too low" 400 as
-            // a separate case — the user-facing remediation is
-            // different (open Anthropic's billing console, not
-            // fix anything in the app) and the chat surface
-            // renders an actionable banner with a deep link.
-            // Anthropic's exact wording is "Your credit balance
-            // is too low to access the Anthropic API."; match
-            // case-insensitively on the distinctive phrase so
-            // minor copy changes don't break detection.
-            if let lowered = message?.lowercased() {
-                if lowered.contains("credit balance") {
-                    return .creditBalanceTooLow(provider: .anthropic, message: message)
-                }
-                // Carve out context-window-exceeded 400s. Anthropic
-                // returns messages like "prompt is too long: N
-                // tokens > max" or "input length exceeds maximum
-                // context length" depending on the failure mode.
-                // The detection phrases below cover both wordings
-                // while staying tight enough that an unrelated
-                // 400 mentioning "long" won't false-positive.
-                if lowered.contains("prompt is too long")
-                    || lowered.contains("input length")
-                    || lowered.contains("context length")
-                    || lowered.contains("context window") {
-                    return .contextWindowExceeded(provider: .anthropic, message: message)
-                }
-            }
-            // Other 4xx: model not found, max_tokens exceeds…,
-            // etc. Surface the provider's actual error string
-            // so users see what's wrong instead of a bare
-            // status code.
-            return .invalidRequest(provider: .anthropic, message: message)
+            return Self.mapClientError(statusCode: statusCode, message: message)
         default:
             return .unexpectedStatus(provider: .anthropic, statusCode: statusCode)
         }
+    }
+
+    /// Classifies a 4xx other than 401, 403 and 429. Split out of
+    /// ``mapHTTPError(statusCode:body:response:)`` to keep each
+    /// switch readable.
+    private static func mapClientError(statusCode: Int, message: String?) -> AICloudError {
+        // A retired or unknown model. Anthropic's own wording is
+        // just "model: <id>", which tells the user nothing about
+        // what to do, so say it plainly.
+        if statusCode == 404 {
+            let detail = message.map { " (\($0))" } ?? ""
+            return .invalidRequest(
+                provider: .anthropic,
+                message: "This Claude model isn't available. Choose another model in Settings.\(detail)"
+            )
+        }
+        // Carve out the "credit balance is too low" 400 as
+        // a separate case — the user-facing remediation is
+        // different (open Anthropic's billing console, not
+        // fix anything in the app) and the chat surface
+        // renders an actionable banner with a deep link.
+        // Anthropic's exact wording is "Your credit balance
+        // is too low to access the Anthropic API."; match
+        // case-insensitively on the distinctive phrase so
+        // minor copy changes don't break detection.
+        if let lowered = message?.lowercased() {
+            if lowered.contains("credit balance") {
+                return .creditBalanceTooLow(provider: .anthropic, message: message)
+            }
+            // Carve out context-window-exceeded 400s. Anthropic
+            // returns messages like "prompt is too long: N
+            // tokens > max" or "input length exceeds maximum
+            // context length" depending on the failure mode.
+            // The detection phrases below cover both wordings
+            // while staying tight enough that an unrelated
+            // 400 mentioning "long" won't false-positive.
+            if lowered.contains("prompt is too long")
+                || lowered.contains("input length")
+                || lowered.contains("context length")
+                || lowered.contains("context window") {
+                return .contextWindowExceeded(provider: .anthropic, message: message)
+            }
+        }
+        // Other 4xx: max_tokens exceeds…, etc. Surface the
+        // provider's actual error string so users see what's
+        // wrong instead of a bare status code.
+        return .invalidRequest(provider: .anthropic, message: message)
     }
 
     private func extractErrorMessage(from body: String) -> String? {

@@ -114,10 +114,10 @@ struct UserPreferencesTests {
         #expect(prefs.aiBackendRawValue == UserPreferences.defaultAIBackendRawValue)
     }
 
-    @Test("New `UserPreferences` defaults `aiCloudModelRawValue` to `\"claude-sonnet-4-5\"`")
+    @Test("New `UserPreferences` defaults `aiCloudModelRawValue` to `\"claude-sonnet-5-6\"`")
     func defaultCloudModelIsSonnet() {
         let prefs = UserPreferences()
-        #expect(prefs.aiCloudModelRawValue == "claude-sonnet-4-5")
+        #expect(prefs.aiCloudModelRawValue == "claude-sonnet-5-6")
         #expect(prefs.aiCloudModelRawValue == UserPreferences.defaultAICloudModelRawValue)
     }
 

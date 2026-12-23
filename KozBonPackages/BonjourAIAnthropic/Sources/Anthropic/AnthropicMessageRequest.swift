@@ -32,7 +32,7 @@ public struct AnthropicMessageRequest: Sendable, Equatable, Encodable {
     // MARK: - Properties
 
     /// The model identifier (Anthropic's canonical name, e.g.
-    /// `claude-sonnet-4-5`). Stored as a string here rather than
+    /// `claude-sonnet-5-6`). Stored as a string here rather than
     /// `AnthropicModel` so requests can carry retired identifiers
     /// for replay-style debugging.
     public let model: String
@@ -64,6 +64,11 @@ public struct AnthropicMessageRequest: Sendable, Equatable, Encodable {
     /// Anthropic's per-model default (typically 1.0).
     public let temperature: Double?
 
+    /// Optional `output_config`, carrying the effort level for
+    /// models that accept one. See
+    /// ``AnthropicOutputConfig/forModel(_:)``.
+    public let outputConfig: AnthropicOutputConfig?
+
     // MARK: - Init
 
     public init(
@@ -72,7 +77,8 @@ public struct AnthropicMessageRequest: Sendable, Equatable, Encodable {
         stream: Bool = true,
         system: [AnthropicSystemBlock],
         messages: [AnthropicMessage],
-        temperature: Double? = nil
+        temperature: Double? = nil,
+        outputConfig: AnthropicOutputConfig? = nil
     ) {
         self.model = model
         self.maxTokens = maxTokens
@@ -80,6 +86,7 @@ public struct AnthropicMessageRequest: Sendable, Equatable, Encodable {
         self.system = system
         self.messages = messages
         self.temperature = temperature
+        self.outputConfig = outputConfig
     }
 
     // MARK: - Coding Keys
@@ -91,6 +98,7 @@ public struct AnthropicMessageRequest: Sendable, Equatable, Encodable {
         case system
         case messages
         case temperature
+        case outputConfig = "output_config"
     }
 }
 
