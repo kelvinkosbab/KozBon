@@ -139,16 +139,20 @@ extension SettingsView {
                 Text(backend.displaySubtitle)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Spacer(minLength: 8)
 
-            if isSelected {
-                Image.confirm
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(backend.accentColor)
-                    .accessibilityHidden(true)
-            }
+            // Always laid out, only faded in on the selected row.
+            // Inserting it would narrow the text column, so a
+            // subtitle that wraps would reflow mid-animation and its
+            // words would jump between lines on every selection.
+            Image.confirm
+                .font(.body.weight(.semibold))
+                .foregroundStyle(backend.accentColor)
+                .opacity(isSelected ? 1 : 0)
+                .accessibilityHidden(true)
         }
         // The whole row is the tap target, not just its text.
         .contentShape(Rectangle())

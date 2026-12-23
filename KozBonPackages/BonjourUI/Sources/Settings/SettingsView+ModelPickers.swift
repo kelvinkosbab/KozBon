@@ -269,7 +269,22 @@ extension SettingsView {
                 }
             }
 
-            subtitle()
+            // The description wraps, and changes with the selection
+            // inside an animated transaction. Left in place, SwiftUI
+            // morphs the old paragraph into the new one and reflows
+            // it at every intermediate frame, so the words jump
+            // between lines while the row resizes. Keying it on the
+            // selection makes each description its own view that
+            // cross-fades, laid out once at its final size; the
+            // ZStack overlaps the outgoing and incoming text instead
+            // of stacking them for the length of the fade.
+            ZStack(alignment: .topLeading) {
+                subtitle()
+                    .fixedSize(horizontal: false, vertical: true)
+                    .id(selectedName)
+                    .transition(.opacity)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
