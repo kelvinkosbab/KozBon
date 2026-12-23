@@ -45,21 +45,21 @@ public final class UserPreferences {
 
     /// Default value for ``aiCloudModelRawValue``.
     ///
-    /// `"claude-sonnet-4-5"` corresponds to `AnthropicModel.sonnet`
+    /// `"claude-sonnet-5-6"` corresponds to `AnthropicModel.sonnet`
     /// in the `BonjourAI` typed bridge.
-    public static let defaultAICloudModelRawValue = "claude-sonnet-4-5"
+    public static let defaultAICloudModelRawValue = "claude-sonnet-5-6"
 
     /// Default value for ``aiGeminiModelRawValue``.
     ///
-    /// `"gemini-2.5-flash"` corresponds to `GeminiModel.flash` in
+    /// `"gemini-3.8-flash"` corresponds to `GeminiModel.flash` in
     /// the `BonjourAIGemini` typed bridge.
-    public static let defaultAIGeminiModelRawValue = "gemini-2.5-flash"
+    public static let defaultAIGeminiModelRawValue = "gemini-3.8-flash"
 
     /// Default value for ``aiOpenAIModelRawValue``.
     ///
-    /// `"gpt-5.4-mini"` corresponds to `OpenAIModel.mini` in the
+    /// `"gpt-6.2-sol"` corresponds to `OpenAIModel.mini` in the
     /// `BonjourAIOpenAI` typed bridge.
-    public static let defaultAIOpenAIModelRawValue = "gpt-5.4-mini"
+    public static let defaultAIOpenAIModelRawValue = "gpt-6.2-sol"
 
     /// Default value for ``ambientBackgroundEnabled``.
     ///

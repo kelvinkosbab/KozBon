@@ -20,18 +20,21 @@ import BonjourAICore
 /// offline.
 public enum OpenAIModel: String, Sendable, CaseIterable, Codable, Identifiable {
 
-    /// The most capable tier. Deepest reasoning, slowest first
-    /// token, highest cost per token.
-    case flagship = "gpt-6-astra"
+    /// The most capable tier (Astra). Deepest reasoning, slowest
+    /// first token, highest cost per token.
+    case flagship = "gpt-6.3-astra"
 
-    /// The balanced default — fast and inexpensive enough for
+    /// The balanced default (Sol) — fast and inexpensive enough for
     /// KozBon's mix of short service explanations and multi-turn
-    /// network questions.
-    case mini = "gpt-5.4-mini"
+    /// network questions. The case keeps its `mini` name from the
+    /// GPT-5 era, when this tier was `gpt-5.4-mini`, so the Settings
+    /// copy keyed on it doesn't churn.
+    case mini = "gpt-6.2-sol"
 
-    /// The cheapest, fastest tier, well suited to the long-press
-    /// Insights explainer.
-    case nano = "gpt-5.4-nano"
+    /// The cheapest, fastest tier (Luna), well suited to the
+    /// long-press Insights explainer. Named `nano` for the same
+    /// reason as ``mini``.
+    case nano = "gpt-6-luna"
 
     // MARK: - Identifiable
 

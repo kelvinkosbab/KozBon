@@ -25,17 +25,18 @@ import BonjourAICore
 public enum GeminiModel: String, Sendable, CaseIterable, Codable, Identifiable {
 
     /// The most capable tier. Deepest reasoning, slowest first
-    /// token, highest cost per token.
-    case pro = "gemini-2.5-pro"
+    /// token, highest cost per token. Google doesn't brand Gemini 4
+    /// as "Pro", but Argon fills that tier.
+    case pro = "gemini-4-argon"
 
-    /// The balanced default — the tier Google positions for
-    /// general use, and the right fit for KozBon's mix of short
+    /// The balanced default — the Flash tier Google recommends for
+    /// new projects, and the right fit for KozBon's mix of short
     /// service explanations and multi-turn network questions.
-    case flash = "gemini-2.5-flash"
+    case flash = "gemini-3.8-flash"
 
     /// The cheapest, fastest tier. Shallower reasoning, well
     /// suited to the long-press Insights explainer.
-    case flashLite = "gemini-2.5-flash-lite"
+    case flashLite = "gemini-3.5-flash-lite"
 
     // MARK: - Identifiable
 
@@ -67,9 +68,9 @@ public enum GeminiModel: String, Sendable, CaseIterable, Codable, Identifiable {
     /// translated — the same treatment the backend labels get.
     public var displayName: String {
         switch self {
-        case .pro:       return "Gemini 2.5 Pro"
-        case .flash:     return "Gemini 2.5 Flash"
-        case .flashLite: return "Gemini 2.5 Flash-Lite"
+        case .pro:       return "Gemini 4 Argon"
+        case .flash:     return "Gemini 3.8 Flash"
+        case .flashLite: return "Gemini 3.5 Flash-Lite"
         }
     }
 

@@ -158,4 +158,32 @@ struct AnthropicMessageRequestTests {
         let temperature = try #require(json["temperature"] as? Double)
         #expect(abs(temperature - 0.3) < 0.001)
     }
+
+    @Test("Output config is omitted from the payload when nil")
+    func outputConfigOmittedWhenNil() throws {
+        let request = AnthropicMessageRequest(
+            model: "m",
+            maxTokens: 128,
+            system: [AnthropicSystemBlock(text: "S")],
+            messages: [AnthropicMessage(role: .user, content: "Hi")]
+        )
+
+        let json = try encodedDictionary(request)
+        #expect(json["output_config"] == nil)
+    }
+
+    @Test("Output config encodes as a snake-case `output_config` object")
+    func outputConfigIncludedWhenSet() throws {
+        let request = AnthropicMessageRequest(
+            model: "claude-sonnet-5-6",
+            maxTokens: 128,
+            system: [AnthropicSystemBlock(text: "S")],
+            messages: [AnthropicMessage(role: .user, content: "Hi")],
+            outputConfig: AnthropicOutputConfig(effort: "low")
+        )
+
+        let json = try encodedDictionary(request)
+        let config = try #require(json["output_config"] as? [String: Any])
+        #expect(config["effort"] as? String == "low")
+    }
 }

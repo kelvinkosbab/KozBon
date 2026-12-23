@@ -175,6 +175,18 @@ them through `PreferencesStore.aiCloudModelIdentifier(for:)` in `BonjourAICore`
 raw `String`s, and an identifier the binary doesn't recognize is **only**
 discarded when a live list proves it retired — otherwise a model newer than the
 build would be silently replaced by the default.
+The one exception is `AICloudProvider.retiredModelIdentifiers`: a stored
+identifier listed there reads back as the provider's default, so users whose
+model (or whose old default, which `UserPreferences` stores verbatim) was
+retired keep working without opening Settings. When a provider retires a
+model, add it there and update that provider's model enum, its default in
+`AICloudProvider.defaultModelIdentifier` and `UserPreferences`, and any
+`settings_ai_cloud_model_*` catalog entries that name it.
+
+Claude 5 models always think, and the thinking counts against `max_tokens`.
+The Anthropic session and explainer send `output_config.effort: "low"` to the
+families that accept it (`AnthropicOutputConfig.forModel`); Sonnet 4.5 and
+Haiku 4.5 reject the parameter, so the rule mirrors `OpenAIReasoning`.
 
 ### Offline Handling
 

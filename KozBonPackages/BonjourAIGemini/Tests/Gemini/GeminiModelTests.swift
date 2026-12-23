@@ -32,7 +32,7 @@ struct GeminiModelTests {
 
     @Test("A known identifier round-trips")
     func resolvesKnownIdentifier() {
-        #expect(GeminiModel.resolved(rawValue: "gemini-2.5-pro") == .pro)
+        #expect(GeminiModel.resolved(rawValue: "gemini-4-argon") == .pro)
     }
 
     @Test("Raw values carry no `models/` prefix, which the path builder adds itself")

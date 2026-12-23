@@ -204,6 +204,35 @@ extension AnthropicClientTests {
         }
     }
 
+    @Test("HTTP 404 for a retired model tells the user to choose another model")
+    func http404RoutesToChooseAnotherModel() async throws {
+        // Anthropic answers a retired model with a 404 whose
+        // message is only "model: <id>".
+        let body = #"""
+        {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5"}}
+        """#
+        let session = Self.makeSession { _ in
+            .success(statusCode: 404, body: Data(body.utf8))
+        }
+        let client = AnthropicClient(urlSession: session)
+
+        var caught: AICloudError?
+        do {
+            for try await _ in client.streamMessage(request: makeRequest(), apiKey: "k") {}
+        } catch let error as AICloudError {
+            caught = error
+        }
+
+        let unwrapped = try #require(caught)
+        guard case .invalidRequest(let provider, let message) = unwrapped else {
+            Issue.record("Expected .invalidRequest, got \(unwrapped)")
+            return
+        }
+        #expect(provider == .anthropic)
+        #expect(message?.contains("Choose another model in Settings") == true)
+        #expect(message?.contains("claude-sonnet-4-5") == true)
+    }
+
     @Test("HTTP 400 with a `credit balance` message routes to `.creditBalanceTooLow`")
     func http400WithCreditBalanceRoutes() async throws {
         // Anthropic returns a 400 with an `invalid_request_error`

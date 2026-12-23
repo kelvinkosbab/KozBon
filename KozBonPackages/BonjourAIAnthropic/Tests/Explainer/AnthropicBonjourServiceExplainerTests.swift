@@ -123,6 +123,18 @@ struct AnthropicBonjourServiceExplainerTests {
         #expect(request.model == AnthropicModel.haiku.rawValue)
     }
 
+    @Test("Requests to a Claude 5 model ask for low effort")
+    func sendsLowEffort() async throws {
+        let client = MockAnthropicClient(chunks: ["ok"])
+        let explainer = makeExplainer(client: client)
+        explainer.selectedModel = AnthropicModel.haiku.rawValue
+
+        await explainer.explain(serviceType: makeServiceType())
+
+        let request = try #require(client.recordedRequests.first?.request)
+        #expect(request.outputConfig == AnthropicOutputConfig(effort: "low"))
+    }
+
     @Test("Each explanation is a one-shot request with exactly one user message")
     func oneShotRequest() async throws {
         let client = MockAnthropicClient(chunks: ["ok"])
