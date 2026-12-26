@@ -493,9 +493,8 @@ public final class AnthropicBonjourChatSession: BonjourChatSessionProtocol {
     /// preferences-store-agnostic; the consumer
     /// (`BonjourChatSessionFactory` or its cloud-aware future
     /// sibling) decides when to inject which model.
-    /// API identifier of the model to send (e.g.
-    /// `claude-opus-5`). A raw `String` rather than
-    /// ``AnthropicModel`` because the catalog is fetched at
-    /// runtime — see `PreferencesStore.aiCloudModelIdentifier`.
+    /// API identifier of the model to send (e.g. `claude-opus-5`).
+    /// A raw `String` rather than ``AnthropicModel`` because the
+    /// catalog is fetched at runtime — see `PreferencesStore.aiCloudModelIdentifier`.
     public var selectedModel: String = AnthropicModel.default.rawValue
 }
