@@ -88,6 +88,12 @@ public enum Strings {
             .init("section_ip_addresses", bundle: .atURL(Bundle.module.bundleURL))
         }
 
+        /// Header for the service detail section holding when the
+        /// service was discovered, first seen, and previously seen.
+        public static var discovery: LocalizedStringResource {
+            .init("section_discovery", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
         public static var txtRecords: LocalizedStringResource {
             .init("section_txt_records", bundle: .atURL(Bundle.module.bundleURL))
         }

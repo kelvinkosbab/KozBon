@@ -214,8 +214,8 @@ Discover lists only what the current scan finds; nothing there survives a
 relaunch or a refresh. Separately, the live `BonjourServiceScanner` writes
 every sighting to `DiscoveryHistoryStore` (owned by `DependencyContainer`),
 one `DiscoveredServiceRecord` per logical identity with `firstSeenAt` and
-`lastSeenAt`. The detail screen reads it for "First seen" and "Previously
-seen" (the last sighting by an earlier launch). It's a separate SwiftData
+`lastSeenAt`. The detail screen's Discovery section, at the bottom, reads it for "First
+seen" and "Previously seen" (the last sighting by an earlier launch). It's a separate SwiftData
 store file from preferences, local only, and drops services not seen for a
 year. Mocks, previews, and Siri's `IntentScan` never write to it.
 `BonjourService.discoveredAt` is the in-memory "this scan" time and is not

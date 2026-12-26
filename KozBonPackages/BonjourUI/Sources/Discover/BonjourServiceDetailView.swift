@@ -140,11 +140,6 @@ public struct BonjourServiceDetailView: View {
                     title: String(localized: Strings.DetailRows.domain),
                     detail: viewModel.service.service.domain
                 )
-                // A published service wasn't discovered, so these rows
-                // would mislabel the moment it was created.
-                if !viewModel.isPublished {
-                    discoveryRows()
-                }
                 if let detail = viewModel.serviceType.localizedDetail {
                     TitleDetailStackView(
                         title: String(localized: Strings.DetailRows.protocolInformation),
@@ -196,6 +191,14 @@ public struct BonjourServiceDetailView: View {
             }
 
             txtRecordsSection()
+
+            // A published service wasn't discovered, so this section
+            // would mislabel the moment it was created.
+            if !viewModel.isPublished {
+                Section(String(localized: Strings.Sections.discovery)) {
+                    discoveryRows()
+                }
+            }
         }
         .accessibilityIdentifier("service_detail_list")
         // Cap the list at a readable form-content width and
