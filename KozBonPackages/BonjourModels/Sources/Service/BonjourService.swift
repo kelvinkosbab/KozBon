@@ -71,6 +71,21 @@ public final class BonjourService: NSObject, @preconcurrency NetServiceDelegate 
     /// `NetService` delegate state.
     public nonisolated let logicalIdentity: String
 
+    /// When this service was first seen by the scan that found it.
+    ///
+    /// Set once at init and never updated, so it reads as "first
+    /// seen", not "last heard from". Bonjour reports the same
+    /// logical service more than once (per interface, per IP
+    /// family), and each report builds a fresh wrapper; the type
+    /// scanner passes the earlier wrapper's date into the new one
+    /// so those repeats don't move it forward. A service that
+    /// leaves the network and comes back counts as a new
+    /// discovery, and so does every service after a rescan.
+    ///
+    /// For a service this app publishes, it's when the wrapper was
+    /// created for publishing.
+    public let discoveredAt: Date
+
     /// Resolved IP addresses for this service. Empty until `resolve()` completes.
     public private(set) var addresses: [InternetAddress] = []
 
@@ -95,12 +110,16 @@ public final class BonjourService: NSObject, @preconcurrency NetServiceDelegate 
     /// - Parameters:
     ///   - service: The underlying `NetService` instance to wrap.
     ///   - serviceType: The service type metadata describing this service.
+    ///   - discoveredAt: When the service was first seen. Defaults to
+    ///     now; pass an earlier date to carry it across a rediscovery.
     public init(
         service: NetService,
-        serviceType: BonjourServiceType
+        serviceType: BonjourServiceType,
+        discoveredAt: Date = .now
     ) {
         self.service = service
         self.serviceType = serviceType
+        self.discoveredAt = discoveredAt
         // Compose the DNS-SD identity tuple at construction time.
         // `NetService.name` / `.type` / `.domain` are populated
         // before the browser hands the instance to us — they're
@@ -109,9 +128,17 @@ public final class BonjourService: NSObject, @preconcurrency NetServiceDelegate 
         // service. The pipe separator is a character that can't
         // legally appear in any of the three components, so the
         // composition is unambiguous.
-        self.logicalIdentity = "\(service.name)|\(service.type)|\(service.domain)"
+        self.logicalIdentity = Self.logicalIdentity(of: service)
         super.init()
         self.service.delegate = self
+    }
+
+    /// The ``logicalIdentity`` a wrapper around `service` would have,
+    /// without building one. Lets a scanner look up an earlier
+    /// wrapper for the same logical service before it creates the
+    /// new one.
+    public nonisolated static func logicalIdentity(of service: NetService) -> String {
+        "\(service.name)|\(service.type)|\(service.domain)"
     }
 
     // MARK: - NSObject Identity Overrides

@@ -199,6 +199,12 @@ public enum Strings {
             .init("detail_protocol_information", bundle: .atURL(Bundle.module.bundleURL))
         }
 
+        /// Row label for when the scan first saw the service, shown
+        /// above a date and time on the service detail screen.
+        public static var discovered: LocalizedStringResource {
+            .init("detail_discovered", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
         public static var details: LocalizedStringResource {
             .init("detail_details", bundle: .atURL(Bundle.module.bundleURL))
         }

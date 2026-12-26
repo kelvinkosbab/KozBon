@@ -21,6 +21,7 @@ public final class BonjourServiceTypeScanner: NSObject, @preconcurrency NetServi
     private let serviceType: BonjourServiceType
     private let domain: String
     private let logger: Loggable
+    private let now: @MainActor () -> Date
     /// The set of services currently discovered for this service type.
     public private(set) var activeServices = Set<BonjourService>()
 
@@ -37,13 +38,17 @@ public final class BonjourServiceTypeScanner: NSObject, @preconcurrency NetServi
     /// - Parameters:
     ///   - serviceType: The Bonjour service type to scan for.
     ///   - domain: The domain to search in. Pass `""` for the default local domain.
+    ///   - now: The clock that stamps ``BonjourService/discoveredAt``.
+    ///     Tests pass a fixed one.
     public init(
         serviceType: BonjourServiceType,
-        domain: String
+        domain: String,
+        now: @escaping @MainActor () -> Date = { .now }
     ) {
         self.serviceBrowser = NetServiceBrowser()
         self.serviceType = serviceType
         self.domain = domain
+        self.now = now
         self.logger = Logger(category: "Scanner")
 
         super.init()
@@ -106,7 +111,15 @@ public final class BonjourServiceTypeScanner: NSObject, @preconcurrency NetServi
         moreComing: Bool
     ) {
         self.logger.debug("Did find service", censored: "\(service.name)")
-        let bonjourService = BonjourService(service: service, serviceType: serviceType)
+        // A repeat report of a service we already hold keeps its
+        // first-seen date rather than restarting the clock.
+        let identity = BonjourService.logicalIdentity(of: service)
+        let earlier = self.activeServices.first { $0.logicalIdentity == identity }
+        let bonjourService = BonjourService(
+            service: service,
+            serviceType: serviceType,
+            discoveredAt: earlier?.discoveredAt ?? self.now()
+        )
         self.activeServices.update(with: bonjourService)
         self.delegate?.didAdd(service: bonjourService)
 

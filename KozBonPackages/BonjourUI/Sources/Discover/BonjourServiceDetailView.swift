@@ -138,6 +138,14 @@ public struct BonjourServiceDetailView: View {
                     title: String(localized: Strings.DetailRows.domain),
                     detail: viewModel.service.service.domain
                 )
+                // A published service wasn't discovered, so the row
+                // would mislabel the moment it was created.
+                if !viewModel.isPublished {
+                    TitleDetailStackView(
+                        title: String(localized: Strings.DetailRows.discovered),
+                        detail: viewModel.service.discoveredAt.formatted(date: .abbreviated, time: .standard)
+                    )
+                }
                 if let detail = viewModel.serviceType.localizedDetail {
                     TitleDetailStackView(
                         title: String(localized: Strings.DetailRows.protocolInformation),

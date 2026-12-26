@@ -26,6 +26,17 @@ final class TypeScannerTestDelegate: BonjourServiceScannerDelegate {
     func didFailWithError(description: String) { errors.append(description) }
 }
 
+// MARK: - TestClock
+
+/// A settable clock for ``BonjourServiceTypeScanner``'s `now`. A class
+/// rather than a captured `var`, because the clock closure is
+/// main-actor isolated and so can't capture mutable local state.
+@MainActor
+final class TestClock {
+    var now: Date
+    init(_ now: Date) { self.now = now }
+}
+
 // MARK: - BonjourServiceTypeScannerTests
 
 @Suite("BonjourServiceTypeScanner")
@@ -169,5 +180,67 @@ struct BonjourServiceTypeScannerTests {
         scanner.netServiceBrowser(makeDummyBrowser(), didRemove: netService, moreComing: true)
         #expect(delegate.removedServices.count == 1)
         #expect(delegate.removedServices.first?.service.name == "Test")
+    }
+
+    // MARK: - Discovery Time
+
+    @Test("A found service is stamped with the scanner's clock")
+    func didFindStampsDiscoveryTime() {
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let scanner = BonjourServiceTypeScanner(
+            serviceType: BonjourServiceType(name: "HTTP", type: "http", transportLayer: .tcp),
+            domain: "local.",
+            now: { date }
+        )
+        let delegate = TypeScannerTestDelegate()
+        scanner.delegate = delegate
+
+        scanner.netServiceBrowser(makeDummyBrowser(), didFind: makeDummyNetService(), moreComing: true)
+
+        #expect(scanner.activeServices.first?.discoveredAt == date)
+        #expect(delegate.addedServices.first?.discoveredAt == date)
+    }
+
+    @Test("A repeat report of the same service keeps its first-seen time")
+    func repeatedFindKeepsFirstDiscoveryTime() {
+        let first = Date(timeIntervalSince1970: 1_700_000_000)
+        let clock = TestClock(first)
+        let scanner = BonjourServiceTypeScanner(
+            serviceType: BonjourServiceType(name: "HTTP", type: "http", transportLayer: .tcp),
+            domain: "local.",
+            now: { clock.now }
+        )
+        let delegate = TypeScannerTestDelegate()
+        scanner.delegate = delegate
+
+        scanner.netServiceBrowser(makeDummyBrowser(), didFind: makeDummyNetService(), moreComing: true)
+        clock.now = first.addingTimeInterval(60)
+        // A second `NetService` for the same logical service, as Bonjour
+        // sends once per interface.
+        scanner.netServiceBrowser(makeDummyBrowser(), didFind: makeDummyNetService(), moreComing: true)
+
+        #expect(scanner.activeServices.count == 1)
+        #expect(scanner.activeServices.first?.discoveredAt == first)
+        #expect(delegate.addedServices.last?.discoveredAt == first)
+    }
+
+    @Test("A service that leaves and comes back is a new discovery")
+    func refindAfterRemoveRestampsDiscoveryTime() {
+        let first = Date(timeIntervalSince1970: 1_700_000_000)
+        let clock = TestClock(first)
+        let scanner = BonjourServiceTypeScanner(
+            serviceType: BonjourServiceType(name: "HTTP", type: "http", transportLayer: .tcp),
+            domain: "local.",
+            now: { clock.now }
+        )
+        let netService = makeDummyNetService()
+
+        scanner.netServiceBrowser(makeDummyBrowser(), didFind: netService, moreComing: true)
+        scanner.netServiceBrowser(makeDummyBrowser(), didRemove: netService, moreComing: true)
+        let later = first.addingTimeInterval(60)
+        clock.now = later
+        scanner.netServiceBrowser(makeDummyBrowser(), didFind: netService, moreComing: true)
+
+        #expect(scanner.activeServices.first?.discoveredAt == later)
     }
 }

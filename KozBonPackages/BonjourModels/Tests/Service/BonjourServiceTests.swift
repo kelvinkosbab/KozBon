@@ -57,6 +57,40 @@ struct BonjourServiceTests {
         #expect(service.logicalIdentity == "Stable Device|_http._tcp|local.")
     }
 
+    // MARK: - Discovery Time
+
+    @Test("`discoveredAt` defaults to the moment the wrapper is created")
+    func discoveredAtDefaultsToNow() {
+        let before = Date.now
+        let service = makeService()
+        let after = Date.now
+        #expect(service.discoveredAt >= before)
+        #expect(service.discoveredAt <= after)
+    }
+
+    @Test("`discoveredAt` keeps an explicitly passed date")
+    func discoveredAtKeepsExplicitDate() {
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let serviceType = BonjourServiceType(name: "HTTP", type: "http", transportLayer: .tcp)
+        let service = BonjourService(
+            service: NetService(domain: "local.", type: serviceType.fullType, name: "Test", port: 8080),
+            serviceType: serviceType,
+            discoveredAt: date
+        )
+        #expect(service.discoveredAt == date)
+    }
+
+    @Test("`logicalIdentity(of:)` matches the identity a wrapper computes")
+    func staticLogicalIdentityMatchesInstance() {
+        let netService = NetService(domain: "local.", type: "_http._tcp", name: "Stable Device", port: 8080)
+        #expect(BonjourService.logicalIdentity(of: netService) == "Stable Device|_http._tcp|local.")
+        let service = BonjourService(
+            service: netService,
+            serviceType: BonjourServiceType(name: "HTTP", type: "http", transportLayer: .tcp)
+        )
+        #expect(BonjourService.logicalIdentity(of: netService) == service.logicalIdentity)
+    }
+
     // MARK: - Default State
 
     @Test("`hostName` falls back to `NA` when the underlying `NetService` has none yet")
