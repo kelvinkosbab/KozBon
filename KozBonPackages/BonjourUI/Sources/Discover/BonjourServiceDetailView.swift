@@ -189,6 +189,12 @@ public struct BonjourServiceDetailView: View {
             }
 
             txtRecordsSection()
+
+            // A published service wasn't discovered, so this section
+            // would mislabel the moment it was created.
+            if !viewModel.isPublished {
+                ServiceDiscoverySection(service: viewModel.service)
+            }
         }
         .accessibilityIdentifier("service_detail_list")
         // Cap the list at a readable form-content width and

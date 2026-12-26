@@ -7,6 +7,7 @@
 
 import SwiftUI
 import BonjourModels
+import BonjourStorage
 import LocalNetworkMonitor
 import LocalNetworkMonitorTesting
 
@@ -40,25 +41,34 @@ public final class DependencyContainer: Sendable {
     /// reused by any other app that needs local-link reachability.
     public let localNetworkMonitor: any LocalNetworkMonitorProtocol
 
+    /// Every service the app has seen, across launches. The live
+    /// scanner writes to it; the detail screen reads first- and
+    /// last-seen dates from it. `nil` in tests and previews.
+    public let discoveryHistory: DiscoveryHistoryStore?
+
     // MARK: - Initialization
 
     /// Creates a dependency container with production services.
     @MainActor
     public init() {
-        self.bonjourServiceScanner = BonjourServiceScanner()
+        let discoveryHistory = DiscoveryHistoryStore()
+        self.bonjourServiceScanner = BonjourServiceScanner(discoveryHistory: discoveryHistory)
         self.bonjourPublishManager = BonjourPublishManager()
         self.localNetworkMonitor = LocalNetworkMonitor()
+        self.discoveryHistory = discoveryHistory
     }
 
     /// Creates a dependency container with custom services (useful for testing or previews).
     public init(
         bonjourServiceScanner: any BonjourServiceScannerProtocol,
         bonjourPublishManager: any BonjourPublishManagerProtocol,
-        localNetworkMonitor: any LocalNetworkMonitorProtocol
+        localNetworkMonitor: any LocalNetworkMonitorProtocol,
+        discoveryHistory: DiscoveryHistoryStore? = nil
     ) {
         self.bonjourServiceScanner = bonjourServiceScanner
         self.bonjourPublishManager = bonjourPublishManager
         self.localNetworkMonitor = localNetworkMonitor
+        self.discoveryHistory = discoveryHistory
     }
 }
 

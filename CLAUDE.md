@@ -67,7 +67,7 @@ Each module follows the `{name}/Sources` and `{name}/Tests` layout:
 | *LocalNetworkMonitor* | Not a KozBon module: comes from BasicSwiftUtilities (`LocalNetworkMonitor` + `LocalNetworkMonitorTesting` products). `NWPathMonitor`-backed Wi-Fi / Ethernet path check so Discover can explain why a scan can't reach anything; `BonjourScanning` re-exports both | `LocalNetworkMonitor`, `LocalNetworkMonitorProtocol`, `MockLocalNetworkMonitor` |
 | **InternetConnectivity** | `NWPathMonitor`-backed internet reachability, the `ConnectivityRequirement` features declare, and `URLError` offline classification. Gates the cloud AI backends; Bonjour and Apple Intelligence never wait on it | `InternetConnectivityMonitor`, its `@MainActor @Observable` protocol + mock, `ConnectivityRequirement`, `ConnectivityFailure`, `EnvironmentValues.internetConnectivity` |
 | **BonjourCore** | Value types, constants, utilities | `Constants`, `TransportLayer`, `InternetAddress`, `Logger`, `Clipboard` |
-| **BonjourStorage** | Persistence — SwiftData preferences + Core Data custom-service-type store | `PreferencesStore`, `UserPreferences`, `CustomServiceType`, `MyCoreDataStack`, `MyDataManagerObject` |
+| **BonjourStorage** | Persistence — SwiftData preferences, SwiftData discovery history (its own `DiscoveryHistory.store`), Core Data custom-service-type store | `PreferencesStore`, `UserPreferences`, `DiscoveryHistoryStore`, `DiscoveredServiceRecord`, `CustomServiceType`, `MyCoreDataStack`, `MyDataManagerObject` |
 | **BonjourLocalization** | Localized strings (8 languages, including RTL: ar, he) | `Strings` enum, `Localizable.xcstrings` |
 | **BonjourModels** | Domain models and service library | `BonjourServiceType`, `BonjourService`, `BonjourServiceSortType` |
 | **BonjourScanning** | Network discovery and publishing | `BonjourServiceScanner`, `MyBonjourPublishManager`, `DependencyContainer`, mocks |
@@ -93,7 +93,7 @@ BonjourAIAnthropic → BonjourAICore, InternetConnectivity, BonjourCore, Bonjour
 BonjourAIGemini → BonjourAICore, InternetConnectivity, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
 BonjourAIOpenAI → BonjourAICore, InternetConnectivity, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
 BonjourAICore → InternetConnectivity, BonjourCore, BonjourModels, BonjourLocalization, BonjourScanning, BonjourStorage
-BonjourScanning → BonjourCore, BonjourModels, LocalNetworkMonitor + LocalNetworkMonitorTesting (BasicSwiftUtilities)
+BonjourScanning → BonjourCore, BonjourModels, BonjourStorage, LocalNetworkMonitor + LocalNetworkMonitorTesting (BasicSwiftUtilities)
 BonjourModels → BonjourCore, BonjourStorage, BonjourLocalization
 BonjourStorage → BonjourCore
 BonjourLocalization → (Foundation only)
@@ -207,6 +207,19 @@ for lack of a connection show `AICloudError.displayMessage(for:)`, which
 localizes `.networkUnavailable` instead of surfacing its English log text.
 `LocalNetworkMonitor` answers a different question (is the local link up for
 Bonjour?) and stays separate.
+
+### Discovery History
+
+Discover lists only what the current scan finds; nothing there survives a
+relaunch or a refresh. Separately, the live `BonjourServiceScanner` writes
+every sighting to `DiscoveryHistoryStore` (owned by `DependencyContainer`),
+one `DiscoveredServiceRecord` per logical identity with `firstSeenAt` and
+`lastSeenAt`. The detail screen's Discovery section, at the bottom, reads it for "First
+seen" and "Previously seen" (the last sighting by an earlier launch). It's a separate SwiftData
+store file from preferences, local only, and drops services not seen for a
+year. Mocks, previews, and Siri's `IntentScan` never write to it.
+`BonjourService.discoveredAt` is the in-memory "this scan" time and is not
+persisted.
 
 ### Siri Actions and App State
 

@@ -88,6 +88,12 @@ public enum Strings {
             .init("section_ip_addresses", bundle: .atURL(Bundle.module.bundleURL))
         }
 
+        /// Header for the service detail section holding when the
+        /// service was discovered, first seen, and previously seen.
+        public static var discovery: LocalizedStringResource {
+            .init("section_discovery", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
         public static var txtRecords: LocalizedStringResource {
             .init("section_txt_records", bundle: .atURL(Bundle.module.bundleURL))
         }
@@ -197,6 +203,24 @@ public enum Strings {
 
         public static var protocolInformation: LocalizedStringResource {
             .init("detail_protocol_information", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
+        /// Row label for when the scan first saw the service, shown
+        /// above a date and time on the service detail screen.
+        public static var discovered: LocalizedStringResource {
+            .init("detail_discovered", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
+        /// Row label for the first time any launch of the app saw the
+        /// service, from the saved discovery history.
+        public static var firstSeen: LocalizedStringResource {
+            .init("detail_first_seen", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
+        /// Row label for the last time an earlier launch of the app
+        /// saw the service, from the saved discovery history.
+        public static var previouslySeen: LocalizedStringResource {
+            .init("detail_previously_seen", bundle: .atURL(Bundle.module.bundleURL))
         }
 
         public static var details: LocalizedStringResource {

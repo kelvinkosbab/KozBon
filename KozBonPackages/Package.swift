@@ -110,6 +110,7 @@ let package = Package(
         dependencies: [
             "BonjourCore",
             "BonjourModels",
+            "BonjourStorage",
             .product(name: "LocalNetworkMonitor", package: "Core"),
             .product(name: "LocalNetworkMonitorTesting", package: "Core")
         ]
