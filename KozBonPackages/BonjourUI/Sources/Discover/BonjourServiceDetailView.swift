@@ -10,6 +10,7 @@ import BonjourCore
 import BonjourLocalization
 import BonjourModels
 import BonjourAI
+import BonjourScanning
 import BonjourStorage
 
 // MARK: - BonjourServiceDetailView
@@ -24,6 +25,7 @@ public struct BonjourServiceDetailView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.preferencesStore) private var preferencesStore
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.dependencies) private var dependencies
 
     /// Starts at `.iconOnly` so the Insights capsule plays its reveal
     /// the first time it appears on this screen.
@@ -138,13 +140,10 @@ public struct BonjourServiceDetailView: View {
                     title: String(localized: Strings.DetailRows.domain),
                     detail: viewModel.service.service.domain
                 )
-                // A published service wasn't discovered, so the row
+                // A published service wasn't discovered, so these rows
                 // would mislabel the moment it was created.
                 if !viewModel.isPublished {
-                    TitleDetailStackView(
-                        title: String(localized: Strings.DetailRows.discovered),
-                        detail: viewModel.service.discoveredAt.formatted(date: .abbreviated, time: .standard)
-                    )
+                    discoveryRows()
                 }
                 if let detail = viewModel.serviceType.localizedDetail {
                     TitleDetailStackView(
@@ -235,6 +234,40 @@ public struct BonjourServiceDetailView: View {
         #if canImport(FoundationModels)
         .modifier(AIExplanationSheetModifier(viewModel: viewModel))
         #endif
+    }
+
+    // MARK: - Discovery Rows
+
+    /// When this scan found the service, plus what the cross-launch
+    /// history remembers: the first time any launch saw it, and the
+    /// last time an earlier launch did. The history rows only appear
+    /// once there's an earlier launch to talk about.
+    @ViewBuilder
+    private func discoveryRows() -> some View {
+        let identity = viewModel.service.logicalIdentity
+        let history = dependencies.discoveryHistory
+        TitleDetailStackView(
+            title: String(localized: Strings.DetailRows.discovered),
+            detail: Self.formatted(viewModel.service.discoveredAt)
+        )
+        if let history,
+           let firstSeen = history.firstSeen(identity: identity),
+           firstSeen < history.sessionStart {
+            TitleDetailStackView(
+                title: String(localized: Strings.DetailRows.firstSeen),
+                detail: Self.formatted(firstSeen)
+            )
+        }
+        if let previouslySeen = history?.lastSeenBeforeThisSession(identity: identity) {
+            TitleDetailStackView(
+                title: String(localized: Strings.DetailRows.previouslySeen),
+                detail: Self.formatted(previouslySeen)
+            )
+        }
+    }
+
+    private static func formatted(_ date: Date) -> String {
+        date.formatted(date: .abbreviated, time: .standard)
     }
 
     // MARK: - TXT Records Section

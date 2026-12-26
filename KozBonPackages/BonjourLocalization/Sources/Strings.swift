@@ -205,6 +205,18 @@ public enum Strings {
             .init("detail_discovered", bundle: .atURL(Bundle.module.bundleURL))
         }
 
+        /// Row label for the first time any launch of the app saw the
+        /// service, from the saved discovery history.
+        public static var firstSeen: LocalizedStringResource {
+            .init("detail_first_seen", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
+        /// Row label for the last time an earlier launch of the app
+        /// saw the service, from the saved discovery history.
+        public static var previouslySeen: LocalizedStringResource {
+            .init("detail_previously_seen", bundle: .atURL(Bundle.module.bundleURL))
+        }
+
         public static var details: LocalizedStringResource {
             .init("detail_details", bundle: .atURL(Bundle.module.bundleURL))
         }

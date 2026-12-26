@@ -8,6 +8,7 @@
 import Foundation
 import BonjourCore
 import BonjourModels
+import BonjourStorage
 
 // MARK: - BonjourServiceScannerDelegate
 
@@ -36,13 +37,20 @@ public protocol BonjourServiceScannerDelegate: AnyObject, Sendable {
 public final class BonjourServiceScanner: BonjourServiceScannerDelegate,
                                           BonjourHostResolutionDelegate {
 
-    public init() {}
+    /// Creates a scanner.
+    ///
+    /// - Parameter discoveryHistory: Where every sighting is recorded
+    ///   across launches. `nil` records nothing.
+    public init(discoveryHistory: DiscoveryHistoryStore? = nil) {
+        self.discoveryHistory = discoveryHistory
+    }
 
     // MARK: - Properties
 
     private var typeScanners: [BonjourServiceTypeScanner] = []
     private var services: Set<BonjourService> = Set()
     private let logger: Loggable = Logger(category: "BonjourServiceScanner")
+    private let discoveryHistory: DiscoveryHistoryStore?
 
     /// The delegate that receives service discovery lifecycle events.
     public weak var delegate: BonjourServiceScannerDelegate?
@@ -143,6 +151,7 @@ public final class BonjourServiceScanner: BonjourServiceScannerDelegate,
 
     public func didAdd(service: BonjourService) {
         self.services.update(with: service)
+        self.recordSighting(of: service)
 
         // Browsing yields the DNS-SD instance name; `hostName` stays
         // empty until the service resolves. Consumers group and title
@@ -168,6 +177,21 @@ public final class BonjourServiceScanner: BonjourServiceScannerDelegate,
     public func serviceDidResolveHost(_ service: BonjourService) {
         guard self.services.contains(service) else { return }
         self.delegate?.didAdd(service: service)
+    }
+
+    // MARK: - Discovery History
+
+    /// Writes the sighting to the cross-launch history. Done here, on
+    /// the live scanner, so the mock scanners and Siri's one-shot
+    /// scans never touch it.
+    private func recordSighting(of service: BonjourService) {
+        self.discoveryHistory?.recordSighting(
+            identity: service.logicalIdentity,
+            serviceName: service.service.name,
+            serviceType: service.service.type,
+            domain: service.service.domain,
+            at: .now
+        )
     }
 
     public func didRemove(service: BonjourService) {

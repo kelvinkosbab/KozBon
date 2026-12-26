@@ -10,6 +10,7 @@ import Testing
 @testable import BonjourScanning
 import BonjourCore
 import BonjourModels
+import BonjourStorage
 
 // MARK: - BonjourServiceScannerDelegateFlowTests
 
@@ -129,5 +130,34 @@ struct BonjourServiceScannerDelegateFlowTests {
 
         // Clean up
         scanner.didReset()
+    }
+
+    // MARK: - Discovery History
+
+    @Test("`didAdd` records the sighting in the discovery history")
+    func didAddRecordsSighting() {
+        let history = DiscoveryHistoryStore.inMemory()
+        let scanner = BonjourServiceScanner(discoveryHistory: history)
+        let service = makeService()
+
+        scanner.didAdd(service: service)
+
+        #expect(history.firstSeen(identity: service.logicalIdentity) != nil)
+        #expect(history.lastSeen(identity: service.logicalIdentity) != nil)
+
+        // Clean up
+        scanner.didReset()
+    }
+
+    @Test("`didReset` clears the live list but keeps the discovery history")
+    func didResetKeepsHistory() {
+        let history = DiscoveryHistoryStore.inMemory()
+        let scanner = BonjourServiceScanner(discoveryHistory: history)
+        let service = makeService()
+
+        scanner.didAdd(service: service)
+        scanner.didReset()
+
+        #expect(history.firstSeen(identity: service.logicalIdentity) != nil)
     }
 }
